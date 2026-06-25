@@ -1,0 +1,1976 @@
+<!-- File: 3.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS - Ujian Tengah Semester (HOTS) | Bahasa Indonesia Kelas IX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: #e8eef7;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #d0d9e8;
+        }
+
+        .breadcrumb a {
+            color: #1e3c72;
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 0.5rem;
+        }
+
+        /* Hero UTS */
+        .bab-hero {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .bab-hero .bab-label {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .bab-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bab-hero .tema {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        .bab-hero .deskripsi {
+            max-width: 750px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .bab-hero .hots-badge {
+            display: inline-block;
+            background: #1e3c72;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            max-width: 800px;
+            margin: 2rem auto 0;
+        }
+
+        .info-item {
+            background: rgba(255,255,255,0.15);
+            padding: 1rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-item .label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .info-item .value {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* Main */
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .content-block {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .content-block h2 {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #f39c12;
+        }
+
+        .content-block h3 {
+            color: #2a5298;
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .content-block p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 2px solid #d0d9e8;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #f39c12;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            color: #856404;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 5px solid #27ae60;
+            color: #155724;
+        }
+
+        /* Stimulus Box */
+        .stimulus-box {
+            background: linear-gradient(135deg, #fff9e6, #fff3cc);
+            border: 2px solid #f39c12;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .stimulus-box::before {
+            content: "📖 STIMULUS";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #f39c12;
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .stimulus-box .judul-stimulus {
+            text-align: center;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .stimulus-box .teks-stimulus {
+            line-height: 1.9;
+            text-align: justify;
+            font-size: 0.98rem;
+        }
+
+        .stimulus-box .teks-stimulus p {
+            margin-bottom: 0.8rem;
+            text-indent: 2rem;
+        }
+
+        .stimulus-box table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .stimulus-box th {
+            background: #f39c12;
+            color: white;
+            padding: 0.6rem;
+            text-align: left;
+        }
+
+        .stimulus-box td {
+            padding: 0.6rem;
+            border-bottom: 1px solid #e0c080;
+        }
+
+        .stimulus-box tr:nth-child(even) {
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Soal Block */
+        .soal-block {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+        }
+
+        .soal-block.stimulus-soal {
+            border-left-color: #764ba2;
+        }
+
+        .soal-block.kompleks {
+            border-left-color: #27ae60;
+            background: #f0faf5;
+        }
+
+        .soal-block.benarsalah {
+            border-left-color: #e74c3c;
+            background: #fdf2f2;
+        }
+
+        .soal-block .soal-header {
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .soal-block .soal-header .badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .badge.hots {
+            background: #e74c3c;
+        }
+
+        .badge.stimulus {
+            background: #764ba2;
+        }
+
+        .badge.kompleks {
+            background: #27ae60;
+        }
+
+        .badge.bs {
+            background: #e74c3c;
+        }
+
+        .soal-block .soal-text {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .soal-block .pilihan {
+            display: block;
+            padding: 0.6rem 1rem;
+            margin: 0.4rem 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .soal-block .pilihan:hover {
+            background: #fff5e6;
+            border-color: #f39c12;
+        }
+
+        .soal-block .pilihan input {
+            margin-right: 0.5rem;
+        }
+
+        .soal-block textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 0.8rem;
+            border: 2px solid #d0d9e8;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+        }
+
+        .soal-block textarea:focus {
+            outline: none;
+            border-color: #f39c12;
+        }
+
+        /* Benar/Salah Table */
+        .bs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .bs-table th {
+            background: #e74c3c;
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        .bs-table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+
+        .bs-table tr:nth-child(even) {
+            background: #fdf2f2;
+        }
+
+        .bs-table .pernyataan {
+            width: 70%;
+        }
+
+        .bs-table .pilihan-bs {
+            width: 30%;
+            text-align: center;
+        }
+
+        .bs-table label {
+            margin: 0 0.5rem;
+            cursor: pointer;
+        }
+
+        /* Kunci Jawaban */
+        .kunci-section {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .kunci-section h2 {
+            color: white;
+            border-bottom: 3px solid #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .kunci-toggle {
+            background: #f39c12;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            margin: 1rem 0;
+            transition: transform 0.3s;
+        }
+
+        .kunci-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .kunci-content {
+            display: none;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .kunci-content.show {
+            display: block;
+        }
+
+        .kunci-content h4 {
+            color: #f39c12;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .kunci-content ol {
+            margin-left: 1.5rem;
+        }
+
+        .kunci-content li {
+            margin-bottom: 0.3rem;
+        }
+
+        .kunci-content .pembahasan {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-style: italic;
+            margin-left: 1rem;
+        }
+
+        /* Hasil */
+        .hasil-section {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            display: none;
+        }
+
+        .hasil-section h2 {
+            color: white;
+            border-bottom: 3px solid #1e3c72;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .score-card {
+            background: rgba(255,255,255,0.15);
+            padding: 1.2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .score-card .label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+
+        .score-card .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.3rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary { background: #1e3c72; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-info { background: #3498db; color: white; }
+        .btn-warning { background: #e67e22; color: white; }
+        .btn-secondary { background: white; color: #1e3c72; }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .bottom-nav a {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem 1.5rem;
+            background: white;
+            color: #1e3c72;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, background 0.3s;
+            font-weight: bold;
+        }
+
+        .bottom-nav a:hover {
+            transform: translateY(-3px);
+            background: #1e3c72;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bab-hero h1 { font-size: 1.8rem; }
+            .bab-hero .tema { font-size: 1.1rem; }
+            .content-block { padding: 1.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            nav { flex-direction: column; gap: 1rem; }
+            .bs-table .pernyataan { width: 60%; }
+            .bs-table .pilihan-bs { width: 40%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">📖 Bahasa Indonesia Kelas IX</div>
+            <ul>
+                <li><a href="index.html#beranda">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang Buku</a></li>
+                <li><a href="index.html#bab">Daftar Bab</a></li>
+                <li><a href="index.html#penulis">Penulis</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">🏠 Beranda</a>
+        <span>|</span>
+        <a href="index.html#bab">Daftar Bab</a>
+        <span>|</span>
+        <strong>Bab 3 - Ujian Tengah Semester (HOTS)</strong>
+    </div>
+
+    <!-- Hero UTS -->
+    <section class="bab-hero">
+        <div class="bab-label">Bab 3</div>
+        <h1>📝 Ujian Tengah Semester</h1>
+        <p class="tema">✨ Review HOTS: Teks Deskripsi & Teks Prosedur ✨</p>
+        <p class="deskripsi">
+            Evaluasi kemampuan berpikir tingkat tinggi (Higher Order Thinking Skills) terhadap materi 
+            Teks Deskripsi (Tema: Demi Keluarga) dan Teks Prosedur (Tema: Buku-Buku Berbicara). 
+            Ujian ini terdiri dari soal berbasis stimulus narasi, pilihan ganda, pilihan ganda kompleks, 
+            benar-salah, dan essay.
+        </p>
+        <div>
+            <span class="hots-badge">🧠 HOTS Level C4-C6</span>
+            <span class="hots-badge">📖 Stimulus Narasi</span>
+            <span class="hots-badge">✅ Pilihan Ganda Kompleks</span>
+        </div>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="label">Total Soal</div>
+                <div class="value">45 Soal</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Waktu</div>
+                <div class="value">120 Menit</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Total Skor</div>
+                <div class="value">300 Poin</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Level Kognitif</div>
+                <div class="value">C4 - C6</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <main>
+
+        <!-- Pengantar -->
+        <div class="content-block">
+            <h2>📋 Pengantar Ujian Tengah Semester</h2>
+            <p>
+                Selamat datang di <strong>Ujian Tengah Semester (UTS)</strong> Bahasa Indonesia Kelas IX. 
+                Ujian ini dirancang dengan pendekatan <strong>HOTS (Higher Order Thinking Skills)</strong> 
+                yang menuntut kemampuan berpikir tingkat tinggi: <strong>menganalisis (C4)</strong>, 
+                <strong>mengevaluasi (C5)</strong>, dan <strong>mencipta (C6)</strong>.
+            </p>
+
+            <div class="alert alert-info">
+                <strong>📊 Struktur Ujian:</strong><br>
+                • <strong>Bagian A:</strong> Soal Narasi Stimulus — 20 soal × 5 poin = 100 poin<br>
+                • <strong>Bagian B:</strong> Pilihan Ganda Biasa — 10 soal × 5 poin = 50 poin<br>
+                • <strong>Bagian C:</strong> Pilihan Ganda Kompleks — 5 soal × 5 poin = 25 poin<br>
+                • <strong>Bagian D:</strong> Benar/Salah — 5 soal × 5 poin = 25 poin<br>
+                • <strong>Bagian E:</strong> Essay (Uraian HOTS) — 5 soal × 20 poin = 100 poin<br>
+                <strong>Total: 300 poin</strong>
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>⚠️ Petunjuk Pengerjaan:</strong>
+                <ol style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                    <li>Bacalah setiap stimulus narasi dengan saksama sebelum menjawab soal.</li>
+                    <li>Pada <strong>Pilihan Ganda Kompleks</strong>, Anda dapat memilih <em>lebih dari satu jawaban benar</em>.</li>
+                    <li>Pada soal <strong>Benar/Salah</strong>, tentukan apakah pernyataan benar atau salah.</li>
+                    <li>Jawab soal essay dengan sistematis, gunakan bahasa baku, dan sertakan contoh.</li>
+                    <li>Kunci jawaban tersedia di bagian akhir untuk evaluasi mandiri.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Data Siswa -->
+        <div class="content-block">
+            <h2>👤 Data Siswa</h2>
+            <div class="alert alert-info">
+                ℹ️ Lengkapi data diri sebelum mengerjakan soal. Data ini akan digunakan untuk mencetak hasil ujian.
+            </div>
+            <form id="formSiswa">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Lengkap <span style="color:red;">*</span></label>
+                        <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label>NIS <span style="color:red;">*</span></label>
+                        <input type="text" id="nis" required placeholder="Nomor Induk Siswa">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📅 Tanggal Ujian</label>
+                        <input type="date" id="tanggal">
+                    </div>
+                    <div class="form-group">
+                        <label>Sekolah</label>
+                        <input type="text" id="sekolah" value="MTsN 6 Agam" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kelas</label>
+                        <select id="kelas">
+                            <option>Pilih Kelas</option>
+                            <option>IX-A</option>
+                            <option>IX-B</option>
+                            <option>IX-C</option>
+                            <option>IX-D</option>
+                            <option>IX-E</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mata Pelajaran</label>
+                        <input type="text" value="Bahasa Indonesia" readonly>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- BAGIAN A: SOAL NARASI STIMULUS (20 SOAL) -->
+        <!-- ============================================= -->
+        <div class="content-block">
+            <h2>📖 Bagian A – Soal Narasi Stimulus (20 Soal)</h2>
+            <div class="alert alert-warning">
+                ⚠️ Bacalah stimulus narasi dengan saksama, kemudian jawab pertanyaan yang mengikutinya. 
+                Setiap soal bernilai <strong>5 poin</strong>. Total: <strong>100 poin</strong>.
+            </div>
+
+            <!-- STIMULUS 1 -->
+            <div class="stimulus-box">
+                <div class="judul-stimulus">Stimulus 1 — Untuk Soal Nomor 1–5</div>
+                <div class="teks-stimulus">
+                    <p><strong>Surau Tua di Ujung Kampung</strong></p>
+                    <p>Di ujung kampung kami, di antara rimbunnya pohon kelapa dan gemericik air sungai Batang Antokan, berdiri sebuah surau tua yang telah berusia lebih dari seratus tahun. Dindingnya terbuat dari papan kayu yang telah memudar warnanya, ditumbuhi lumut hijau di beberapa sudut. Atapnya yang terbuat dari seng berkarat masih kokoh menahan terik matahari dan derasnya hujan Minangkabau.</p>
+                    <p>Surah ini bukanlah surau megah seperti yang sering kulihat di televisi. Lantainya hanya beralaskan tikar pandan yang telah menguning dimakan usia. Mihrabnya sederhana, terbuat dari kayu ukir yang motifnya mulai tak jelas lagi. Namun, setiap kali azan Magrib berkumandang, surau ini tetap ramai dipenuhi jamaah — bapak-bapak, pemuda, dan anak-anak seperti aku dulu.</p>
+                    <p>Aroma kayu tua bercampur dengan wangi kemenyan yang sesekali dibakar oleh Datuak Rajo, imam surau kami yang telah mengabdi selama empat puluh tahun. Suaranya yang serak namun merdu masih fasih melafalkan ayat-ayat Al-Qur'an, membuat hati siapa pun yang mendengarnya terasa tenteram. Bagiku, surau ini bukan sekadar tempat ibadah; ia adalah saksi bisu perjalanan spiritual masyarakat kampung kami, tempat aku pertama kali belajar mengaji, tempat ayahku dulu memimpin salat berjamaah, dan tempat di mana nilai-nilai keislaman diwariskan dari generasi ke generasi.</p>
+                    <p>Kini, surau itu mulai ditinggalkan. Generasi muda lebih memilih berkumpul di kedai kopi atau bermain gawai hingga larut malam. Hanya tinggal beberapa orang tua seperti Datuak Rajo yang masih setia merawatnya. Setiap Jumat, ia datang membawa sapu lidi dan kain pel, membersihkan surau dengan penuh kasih, seolah merawat rumah sendiri. "Surau ini warisan datuk-datuk kita," ucapnya suatu sore, "jangan sampai runtuh sebelum kita tiada."</p>
+                </div>
+            </div>
+
+            <!-- Soal 1 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 1</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Berdasarkan stimulus di atas, bagian <em>identifikasi</em> dari teks deskripsi tersebut terdapat pada...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal1" value="a"> a) Paragraf pertama yang memperkenalkan lokasi dan keberadaan surau</label>
+                <label class="pilihan"><input type="radio" name="soal1" value="b"> b) Paragraf kedua yang menggambarkan kondisi lantai dan mihrab</label>
+                <label class="pilihan"><input type="radio" name="soal1" value="c"> c) Paragraf ketiga yang mengungkapkan perasaan penulis terhadap surau</label>
+                <label class="pilihan"><input type="radio" name="soal1" value="d"> d) Paragraf keempat yang menceritakan kesetiaan Datuak Rajo</label>
+            </div>
+
+            <!-- Soal 2 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 2</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Kalimat <em>"Bagiku, surau ini bukan sekadar tempat ibadah; ia adalah saksi bisu perjalanan spiritual masyarakat kampung kami"</em> mengandung majas...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal2" value="a"> a) Hiperbola dan ironi</label>
+                <label class="pilihan"><input type="radio" name="soal2" value="b"> b) Personifikasi dan metafora</label>
+                <label class="pilihan"><input type="radio" name="soal2" value="c"> c) Simile dan litotes</label>
+                <label class="pilihan"><input type="radio" name="soal2" value="d"> d) Metonimia dan sarkasme</label>
+            </div>
+
+            <!-- Soal 3 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 3</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Citra indrawi yang paling dominan dalam paragraf ketiga stimulus di atas adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal3" value="a"> a) Penglihatan dan perabaan</label>
+                <label class="pilihan"><input type="radio" name="soal3" value="b"> b) Penciuman dan pendengaran</label>
+                <label class="pilihan"><input type="radio" name="soal3" value="c"> c) Pengecapan dan penglihatan</label>
+                <label class="pilihan"><input type="radio" name="soal3" value="d"> d) Perabaan dan pengecapan</label>
+            </div>
+
+            <!-- Soal 4 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 4</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Pernyataan yang paling tepat sebagai <em>evaluasi kritis</em> terhadap isi stimulus di atas adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal4" value="a"> a) Surau tua tidak layak dipertahankan karena sudah tidak berfungsi</label>
+                <label class="pilihan"><input type="radio" name="soal4" value="b"> b) Teks ini menggambarkan konflik antara nilai tradisional dan modernitas yang mengancam warisan spiritual</label>
+                <label class="pilihan"><input type="radio" name="soal4" value="c"> c) Datuak Rajo seharusnya menyerah merawat surau karena tidak ada yang membantu</label>
+                <label class="pilihan"><input type="radio" name="soal4" value="d"> d) Generasi muda tidak memiliki minat sama sekali terhadap kegiatan keagamaan</label>
+            </div>
+
+            <!-- Soal 5 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 5</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C6</span>
+                </div>
+                <div class="soal-text">
+                    Jika kamu diminta menulis <em>paragraf penutup</em> yang memperkuat tema "Demi Keluarga" dari stimulus di atas, kalimat mana yang paling tepat?
+                </div>
+                <label class="pilihan"><input type="radio" name="soal5" value="a"> a) Surau ini akan kubangun kembali dengan beton dan kaca agar tampak modern.</label>
+                <label class="pilihan"><input type="radio" name="soal5" value="b"> b) Aku berjanji pada Diriku, akan kuariskan kembali nilai-nilai yang diajarkan ayahku di surau ini kepada anak-cucuku kelak, agar warisan spiritual ini tak pernah padam.</label>
+                <label class="pilihan"><input type="radio" name="soal5" value="c"> c) Surau ini akan kujudikan tempat wisata religi untuk menarik wisatawan.</label>
+                <label class="pilihan"><input type="radio" name="soal5" value="d"> d) Aku akan menjual tanah surau ini untuk membangun gedung baru yang lebih megah.</label>
+            </div>
+
+            <!-- STIMULUS 2 -->
+            <div class="stimulus-box">
+                <div class="judul-stimulus">Stimulus 2 — Untuk Soal Nomor 6–10</div>
+                <div class="teks-stimulus">
+                    <p><strong>Cara Membuat Kompos dari Sampah Daun Kering di Lingkungan Sekolah</strong></p>
+                    <p><strong>Tujuan:</strong> Setiap hari, halaman MTsN 6 Agam dipenuhi daun-daun kering yang berguguran dari pohon mangga, pohon kelapa, dan pohon trembesi. Alih-alih dibakar yang justru mencemari udara, daun-daun ini dapat diolah menjadi kompos organik yang bermanfaat untuk menyuburkan tanaman di kebun sekolah. Berikut adalah langkah-langkah membuat kompos dari sampah daun kering.</p>
+                    <p><strong>Material:</strong></p>
+                    <ul>
+                        <li>Daun kering 5 kg (dari halaman sekolah)</li>
+                        <li>Aktivator EM4 (Effective Microorganism) 2 tutup botol</li>
+                        <li>Air gula (larutan 2 sendok makan gula merah dalam 1 liter air)</li>
+                        <li>Cangkul dan sekop kecil</li>
+                        <li>Ember besar atau lubang kompos berukuran 1×1×1 meter</li>
+                        <li>Sarung tangan dan masker</li>
+                        <li>Terpal atau penutup kompos</li>
+                    </ul>
+                    <p><strong>Langkah-Langkah:</strong></p>
+                    <ol>
+                        <li>Pertama, kumpulkan daun-daun kering di satu tempat. Pastikan daun benar-benar kering agar proses pengomposan berjalan optimal.</li>
+                        <li>Kedua, cacah daun menjadi potongan kecil berukuran 3–5 cm menggunakan tangan atau gunting kebun. Semakin kecil potongan, semakin cepat proses penguraian.</li>
+                        <li>Ketiga, campurkan EM4 dengan air gula, aduk rata, dan diamkan selama 20 menit agar mikroorganisme aktif.</li>
+                        <li>Keempat, susun daun cacah ke dalam lubang kompos setebal 20 cm, lalu siram dengan larutan EM4 secara merata.</li>
+                        <li>Kelima, ulangi penyusunan lapisan daun dan penyiraman hingga bahan habis. Pastikan setiap lapisan lembap, tetapi tidak becek.</li>
+                        <li>Keenam, tutup kompos dengan terpal agar terlindung dari hujan langsung dan sinar matahari berlebihan.</li>
+                        <li>Ketujuh, balik kompos setiap 7 hari sekali untuk memastikan aerasi berjalan baik. Proses pengomposan selesai dalam 3–4 minggu.</li>
+                    </ol>
+                    <p><strong>Penutup:</strong> Dengan mengikuti langkah-langkah di atas, sampah daun di sekolah dapat diubah menjadi kompos bernilai guna. Selain menjaga kebersihan lingkungan, kegiatan ini juga mengajarkan siswa pentingnya mengolah limbah organik secara bijak. Selamat mencoba!</p>
+                </div>
+            </div>
+
+            <!-- Soal 6 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 6</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Berdasarkan stimulus di atas, kalimat imperatif yang terdapat dalam teks prosedur tersebut adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal6" value="a"> a) "Daun-daun kering dapat diolah menjadi kompos organik."</label>
+                <label class="pilihan"><input type="radio" name="soal6" value="b"> b) "Pastikan daun benar-benar kering agar proses pengomposan berjalan optimal."</label>
+                <label class="pilihan"><input type="radio" name="soal6" value="c"> c) "Setiap hari, halaman MTsN 6 Agam dipenuhi daun-daun kering."</label>
+                <label class="pilihan"><input type="radio" name="soal6" value="d"> d) "Kegiatan ini mengajarkan siswa pentingnya mengolah limbah."</label>
+            </div>
+
+            <!-- Soal 7 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 7</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Konjungsi temporal yang digunakan untuk menghubungkan langkah keempat dan kelima adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal7" value="a"> a) Pertama dan kedua</label>
+                <label class="pilihan"><input type="radio" name="soal7" value="b"> b) Kemudian dan selanjutnya</label>
+                <label class="pilihan"><input type="radio" name="soal7" value="c"> c) Keempat dan kelima</label>
+                <label class="pilihan"><input type="radio" name="soal7" value="d"> d) Setelah itu dan lalu</label>
+            </div>
+
+            <!-- Soal 8 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 8</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Jika seorang siswa melewatkan langkah ketiga (mendiamkan larutan EM4 selama 20 menit), dampak yang paling mungkin terjadi adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal8" value="a"> a) Kompos akan lebih cepat matang karena tidak perlu menunggu</label>
+                <label class="pilihan"><input type="radio" name="soal8" value="b"> b) Mikroorganisme dalam EM4 tidak aktif sehingga proses penguraian berjalan lambat atau gagal</label>
+                <label class="pilihan"><input type="radio" name="soal8" value="c"> c) Kompos akan menghasilkan bau yang lebih harum</label>
+                <label class="pilihan"><input type="radio" name="soal8" value="d"> d) Tidak ada dampak apa pun karena langkah tersebut opsional</label>
+            </div>
+
+            <!-- Soal 9 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 9</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Verba material yang dominan dalam teks prosedur di atas adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal9" value="a"> a) Memikirkan, memahami, meyakini</label>
+                <label class="pilihan"><input type="radio" name="soal9" value="b"> b) Kumpulkan, cacah, campurkan, susun, siram, tutup, balik</label>
+                <label class="pilihan"><input type="radio" name="soal9" value="c"> c) Adalah, merupakan, yaitu</label>
+                <label class="pilihan"><input type="radio" name="soal9" value="d"> d) Indah, subur, bersih, bermanfaat</label>
+            </div>
+
+            <!-- Soal 10 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 10</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C6</span>
+                </div>
+                <div class="soal-text">
+                    Jika kamu ingin mengembangkan teks prosedur di atas menjadi teks prosedur yang lebih <em>kompleks</em>, modifikasi mana yang paling tepat dilakukan?
+                </div>
+                <label class="pilihan"><input type="radio" name="soal10" value="a"> a) Menghapus bagian penutup agar teks lebih ringkas</label>
+                <label class="pilihan"><input type="radio" name="soal10" value="b"> b) Menambahkan sublangkah pada setiap langkah utama, misalnya cara membuat larutan EM4 secara detail dan cara menguji kematangan kompos</label>
+                <label class="pilihan"><input type="radio" name="soal10" value="c"> c) Mengganti semua kalimat imperatif menjadi kalimat deklaratif</label>
+                <label class="pilihan"><input type="radio" name="soal10" value="d"> d) Mengubah struktur menjadi struktur teks deskripsi</label>
+            </div>
+
+            <!-- STIMULUS 3 -->
+            <div class="stimulus-box">
+                <div class="judul-stimulus">Stimulus 3 — Untuk Soal Nomor 11–14</div>
+                <div class="teks-stimulus">
+                    <p><strong>Data Minat Baca dan Kunjungan Perpustakaan MTsN 6 Agam</strong></p>
+                    <p>Berikut adalah data minat baca siswa MTsN 6 Agam selama semester ganjil 2025/2026:</p>
+                    <table>
+                        <tr>
+                            <th>Bulan</th>
+                            <th>Jumlah Kunjungan Perpustakaan</th>
+                            <th>Buku yang Dipinjam</th>
+                            <th>Siswa Aktif Membaca</th>
+                        </tr>
+                        <tr>
+                            <td>Juli 2025</td>
+                            <td>320 kunjungan</td>
+                            <td>450 buku</td>
+                            <td>180 siswa</td>
+                        </tr>
+                        <tr>
+                            <td>Agustus 2025</td>
+                            <td>410 kunjungan</td>
+                            <td>580 buku</td>
+                            <td>220 siswa</td>
+                        </tr>
+                        <tr>
+                            <td>September 2025</td>
+                            <td>520 kunjungan</td>
+                            <td>720 buku</td>
+                            <td>275 siswa</td>
+                        </tr>
+                        <tr>
+                            <td>Oktober 2025</td>
+                            <td>480 kunjungan</td>
+                            <td>650 buku</td>
+                            <td>260 siswa</td>
+                        </tr>
+                        <tr>
+                            <td>November 2025</td>
+                            <td>610 kunjungan</td>
+                            <td>890 buku</td>
+                            <td>310 siswa</td>
+                        </tr>
+                    </table>
+                    <p>Kepala Perpustakaan, Ibu Fatimah, S.Pd., menyatakan bahwa peningkatan ini berkat program <em>"Buku-Buku Berbicara"</em> yang diluncurkan pada Agustus 2025. Program ini mengajak siswa untuk menuliskan resensi buku favorit dan memajangnya di mading sekolah. Selain itu, setiap Jumat, siswa diwajibkan berkunjung ke perpustakaan selama 30 menit untuk membaca buku non-pelajaran.</p>
+                </div>
+            </div>
+
+            <!-- Soal 11 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 11</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Berdasarkan data pada stimulus, bulan dengan <em>kenaikan persentase kunjungan perpustakaan tertinggi</em> dibandingkan bulan sebelumnya adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal11" value="a"> a) Agustus 2025 (naik 28,1% dari Juli)</label>
+                <label class="pilihan"><input type="radio" name="soal11" value="b"> b) September 2025 (naik 26,8% dari Agustus)</label>
+                <label class="pilihan"><input type="radio" name="soal11" value="c"> c) Oktober 2025 (naik 7,8% dari September)</label>
+                <label class="pilihan"><input type="radio" name="soal11" value="d"> d) November 2025 (naik 27,1% dari Oktober)</label>
+            </div>
+
+            <!-- Soal 12 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 12</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Kesimpulan yang paling tepat berdasarkan stimulus di atas adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal12" value="a"> a) Program "Buku-Buku Berbicara" tidak berdampak signifikan terhadap minat baca siswa</label>
+                <label class="pilihan"><input type="radio" name="soal12" value="b"> b) Minat baca siswa cenderung menurun dari bulan ke bulan</label>
+                <label class="pilihan"><input type="radio" name="soal12" value="c"> c) Program "Buku-Buku Berbicara" dan kewajiban kunjungan mingguan berkontribusi positif terhadap peningkatan minat baca siswa</label>
+                <label class="pilihan"><input type="radio" name="soal12" value="d"> d) Siswa hanya membaca buku pelajaran, bukan buku non-pelajaran</label>
+            </div>
+
+            <!-- Soal 13 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 13</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Jika data pada stimulus akan diubah menjadi <em>teks deskripsi</em> bertema "Buku-Buku Berbicara", bagian mana yang paling tepat menjadi <em>identifikasi</em>?
+                </div>
+                <label class="pilihan"><input type="radio" name="soal13" value="a"> a) Rincian angka kunjungan per bulan</label>
+                <label class="pilihan"><input type="radio" name="soal13" value="b"> b) Pengenalan tentang program "Buku-Buku Berbicara" di MTsN 6 Agam dan tujuannya</label>
+                <label class="pilihan"><input type="radio" name="soal13" value="c"> c) Kesan pribadi Kepala Perpustakaan terhadap program</label>
+                <label class="pilihan"><input type="radio" name="soal13" value="d"> d) Langkah-langkah pelaksanaan program</label>
+            </div>
+
+            <!-- Soal 14 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 14</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C6</span>
+                </div>
+                <div class="soal-text">
+                    Jika kamu diminta membuat <em>teks prosedur</em> berdasarkan stimulus di atas, topik mana yang paling relevan?
+                </div>
+                <label class="pilihan"><input type="radio" name="soal14" value="a"> a) Cara menulis resensi buku favorit untuk dipajang di mading</label>
+                <label class="pilihan"><input type="radio" name="soal14" value="b"> b) Cara menggambarkan suasana perpustakaan</label>
+                <label class="pilihan"><input type="radio" name="soal14" value="c"> c) Cara menghitung persentase kenaikan kunjungan</label>
+                <label class="pilihan"><input type="radio" name="soal14" value="d"> d) Cara mewawancarai Kepala Perpustakaan</label>
+            </div>
+
+            <!-- STIMULUS 4 -->
+            <div class="stimulus-box">
+                <div class="judul-stimulus">Stimulus 4 — Untuk Soal Nomor 15–18</div>
+                <div class="teks-stimulus">
+                    <p><strong>Ibu Aminah, Penjual Keripik Balado di Pasar Batusangkar</strong></p>
+                    <p>Setiap subuh, ketika ayam jantan masih enggan berkokok, Ibu Aminah telah berdiri di dapurnya yang sempit namun rapi. Wanita berusia 58 tahun itu dengan cekatan mengupas singkong satu perdem satu, tangannya yang keriput namun terampil bergerak cepat seolah menari di atas talenan kayu. Rambutnya yang telah memutih seluruhnya diikat rapi dengan kain tudung berwarna putih, menyisakan senyum teduh yang tak pernah pudar dari wajahnya.</p>
+                    <p>Dapur kecilnya yang hanya berukuran 3×4 meter itu selalu dipenuhi aroma khas: perpaduan antara gurihnya minyak goreng, pedasnya cabai merah yang sedang ditumis, dan harumnya daun jeruk yang baru dirobek. Di sudut dapur, terdapat tungku tradisional yang masih ia gunakan untuk membakar kayu agar rasa keripiknya lebih otentik. "Meski sudah ada kompor gas, rasa keripik yang dibakar kayu ini berbeda," ucapnya dengan logat Minang yang kental.</p>
+                    <p>Selama tiga puluh lima tahun, Ibu Aminah bertahan dengan usaha kecilnya. Ia tidak pernah mau memperbesar usaha atau membuka cabang, meskipun banyak anaknya yang menyarankan. "Jual keripik ini bukan sekadar mencari uang," katanya suatu sore sambil mengaduk keripik dalam wajan besar. "Ini adalah warisan dari almarhumah ibuku. Setiap keripik yang kubuat, kudoakan agar berkah untuk keluarga dan siapa pun yang memakannya."</p>
+                    <p>Keripik baladonya kini dikenal hingga ke luar daerah. Pembeli datang dari Padang, Bukittinggi, bahkan Jakarta. Namun, bagi Ibu Aminah, yang paling berharga bukanlah keuntungan materi, melainkan senyum anak-cucunya yang dapat bersekolah dari hasil jualannya. "Demi keluarga," bisiknya pelan setiap kali kutanya mengapa ia tak pernah lelah, "demi keluarga."</p>
+                </div>
+            </div>
+
+            <!-- Soal 15 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 15</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Kalimat <em>"tangannya yang keriput namun terampil bergerak cepat seolah menari di atas talenan kayu"</em> mengandung majas...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal15" value="a"> a) Personifikasi dan hiperbola</label>
+                <label class="pilihan"><input type="radio" name="soal15" value="b"> b) Simile (perumpamaan)</label>
+                <label class="pilihan"><input type="radio" name="soal15" value="c"> c) Metafora dan ironi</label>
+                <label class="pilihan"><input type="radio" name="soal15" value="d"> d) Litotes dan sarkasme</label>
+            </div>
+
+            <!-- Soal 16 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 16</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Citra indrawi yang paling menonjol dalam paragraf kedua stimulus di atas adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal16" value="a"> a) Citra penglihatan saja</label>
+                <label class="pilihan"><input type="radio" name="soal16" value="b"> b) Citra penciuman dan pendengaran</label>
+                <label class="pilihan"><input type="radio" name="soal16" value="c"> c) Citra pengecapan dan perabaan</label>
+                <label class="pilihan"><input type="radio" name="soal16" value="d"> d) Citra penglihatan dan penciuman</label>
+            </div>
+
+            <!-- Soal 17 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 17</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Nilai kehidupan yang dapat dievaluasi dari stimulus di atas adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal17" value="a"> a) Pentingnya memperbesar usaha demi keuntungan maksimal</label>
+                <label class="pilihan"><input type="radio" name="soal17" value="b"> b) Keteguhan menjaga warisan keluarga dan keikhlasan bekerja demi kebahagiaan keluarga</label>
+                <label class="pilihan"><input type="radio" name="soal17" value="c"> c) Keinginan untuk pindah ke kota besar agar lebih sukses</label>
+                <label class="pilihan"><input type="radio" name="soal17" value="d"> d) Pentingnya menggunakan teknologi modern dalam semua aspek usaha</label>
+            </div>
+
+            <!-- Soal 18 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 18</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C6</span>
+                </div>
+                <div class="soal-text">
+                    Jika stimulus di atas akan dikembangkan menjadi teks prosedur bertema "Demi Keluarga", topik yang paling tepat adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal18" value="a"> a) Cara menggambarkan sosok Ibu Aminah</label>
+                <label class="pilihan"><input type="radio" name="soal18" value="b"> b) Cara membuat keripik balado otentik warisan keluarga</label>
+                <label class="pilihan"><input type="radio" name="soal18" value="c"> c) Cara menjual keripik ke luar daerah</label>
+                <label class="pilihan"><input type="radio" name="soal18" value="d"> d) Cara menghitung keuntungan usaha keripik</label>
+            </div>
+
+            <!-- STIMULUS 5 -->
+            <div class="stimulus-box">
+                <div class="judul-stimulus">Stimulus 5 — Untuk Soal Nomor 19–20</div>
+                <div class="teks-stimulus">
+                    <p><strong>Cara Membuat Podcast Literasi "Buku-Buku Berbicara"</strong></p>
+                    <p><strong>Tujuan:</strong> Di era digital, literasi tidak hanya terbatas pada membaca buku cetak. Podcast menjadi media alternatif yang efektif untuk menyebarkan kecintaan terhadap buku. MTsN 6 Agam meluncurkan program podcast literasi "Buku-Buku Berbicara" agar siswa dapat berbagi rekomendasi buku melalui suara. Berikut langkah-langkah membuat podcast literasi sederhana.</p>
+                    <p><strong>Material:</strong> Naskah podcast (durasi 5–10 menit), ponsel pintar atau rekorder, aplikasi perekam suara (Voice Recorder/Audacity), headset dengan mikrofon, dan akun platform podcast (Spotify/YouTube).</p>
+                    <p><strong>Langkah-Langkah:</strong></p>
+                    <ol>
+                        <li>Pilih buku yang akan direview, lalu bacalah secara keseluruhan.</li>
+                        <li>Susun naskah podcast yang memuat: pembuka, identitas buku, sinopsis singkat, kelebihan-kekurangan, dan penutup.</li>
+                        <li>Latihlah intonasi dan kecepatan bicara agar suara terdengar natural dan menarik.</li>
+                        <li>Rekam suara di ruangan yang tenang menggunakan headset dengan mikrofon.</li>
+                        <li>Edit rekaman menggunakan aplikasi Audacity: potong bagian yang salah, tambahkan musik latar, dan atur volume.</li>
+                        <li>Unggah rekaman ke platform podcast pilihan dan bagikan tautannya kepada teman-teman.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Soal 19 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 19</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Berdasarkan stimulus di atas, jenis teks prosedur yang digunakan adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal19" value="a"> a) Prosedur sederhana (hanya 2–3 langkah)</label>
+                <label class="pilihan"><input type="radio" name="soal19" value="b"> b) Prosedur kompleks (banyak langkah dan memerlukan persiapan material)</label>
+                <label class="pilihan"><input type="radio" name="soal19" value="c"> c) Prosedur protokol (langkah langsung dipahami tanpa membaca keseluruhan)</label>
+                <label class="pilihan"><input type="radio" name="soal19" value="d"> d) Prosedur imajinatif (berdasarkan khayalan penulis)</label>
+            </div>
+
+            <!-- Soal 20 -->
+            <div class="soal-block stimulus-soal">
+                <div class="soal-header">
+                    <span>Soal 20</span>
+                    <span class="badge stimulus">Stimulus</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Jika langkah ke-5 (mengedit rekaman) dilewati, konsekuensi logis yang akan terjadi adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal20" value="a"> a) Podcast akan terdengar lebih alami tanpa editing</label>
+                <label class="pilihan"><input type="radio" name="soal20" value="b"> b) Podcast mengandung kesalahan, suara tidak jernih, dan kurang profesional sehingga mengurangi minat pendengar</label>
+                <label class="pilihan"><input type="radio" name="soal20" value="c"> c) Podcast akan lebih cepat diunggah ke platform</label>
+                <label class="pilihan"><input type="radio" name="soal20" value="d"> d) Tidak ada dampak karena editing bersifat opsional</label>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- BAGIAN B: PILIHAN GANDA BIASA (10 SOAL) -->
+        <!-- ============================================= -->
+        <div class="content-block">
+            <h2>📝 Bagian B – Pilihan Ganda Biasa (10 Soal)</h2>
+            <div class="alert alert-warning">
+                ⚠️ Pilihlah satu jawaban yang paling tepat! Setiap soal bernilai <strong>5 poin</strong>. Total: <strong>50 poin</strong>.
+            </div>
+
+            <!-- Soal 21 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 21</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Seorang siswa menulis teks deskripsi tentang "Ayahku Sang Pejuang" dengan gaya bahasa yang sangat puitis, menggunakan banyak majas, dan mengungkapkan perasaan kekagumannya secara mendalam. Evaluasi yang paling tepat terhadap teks tersebut adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal21" value="a"> a) Teks tersebut kurang tepat karena teks deskripsi tidak boleh menggunakan majas</label>
+                <label class="pilihan"><input type="radio" name="soal21" value="b"> b) Teks tersebut tergolong deskripsi subjektif yang kuat karena mengungkapkan kesan pribadi penulis secara mendalam</label>
+                <label class="pilihan"><input type="radio" name="soal21" value="c"> c) Teks tersebut merupakan teks prosedur yang tersamar</label>
+                <label class="pilihan"><input type="radio" name="soal21" value="d"> d) Teks tersebut tidak memiliki struktur yang jelas</label>
+            </div>
+
+            <!-- Soal 22 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 22</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Perbedaan mendasar antara kalimat <em>"Potonglah kertas menjadi empat bagian sama besar!"</em> dan <em>"Kertas itu dipotong menjadi empat bagian sama besar."</em> adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal22" value="a"> a) Kalimat pertama deklaratif, kalimat kedua imperatif</label>
+                <label class="pilihan"><input type="radio" name="soal22" value="b"> b) Kalimat pertama imperatif (perintah), kalimat kedua pasif (deklaratif)</label>
+                <label class="pilihan"><input type="radio" name="soal22" value="c"> c) Kedua kalimat sama-sama imperatif</label>
+                <label class="pilihan"><input type="radio" name="soal22" value="d"> d) Kedua kalimat sama-sama deklaratif</label>
+            </div>
+
+            <!-- Soal 23 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 23</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Dalam teks prosedur, penggunaan bilangan (pertama, kedua, ketiga) lebih efektif dibandingkan penggunaan konjungsi temporal (kemudian, lalu) ketika...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal23" value="a"> a) Langkah-langkahnya sedikit dan sederhana</label>
+                <label class="pilihan"><input type="radio" name="soal23" value="b"> b) Langkah-langkahnya banyak, kompleks, dan memerlukan urutan yang tegas agar tidak membingungkan pembaca</label>
+                <label class="pilihan"><input type="radio" name="soal23" value="c"> c) Teks bersifat naratif dan bercerita</label>
+                <label class="pilihan"><input type="radio" name="soal23" value="d"> d) Teks tidak memiliki struktur yang jelas</label>
+            </div>
+
+            <!-- Soal 24 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 24</span>
+                    <span class="badge hots">HOTS C6</span>
+                </div>
+                <div class="soal-text">
+                    Jika kamu ingin menulis teks deskripsi bertema "Demi Keluarga" yang mampu menggugah emosi pembaca, strategi paling efektif yang harus dilakukan adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal24" value="a"> a) Menulis dengan bahasa ilmiah dan formal</label>
+                <label class="pilihan"><input type="radio" name="soal24" value="b"> b) Menggabungkan deskripsi fisik objek dengan pengalaman emosional pribadi, menggunakan citra indrawi dan majas yang menyentuh</label>
+                <label class="pilihan"><input type="radio" name="soal24" value="c"> c) Menulis dengan kalimat-kalimat pendek tanpa deskripsi detail</label>
+                <label class="pilihan"><input type="radio" name="soal24" value="d"> d) Hanya menceritakan fakta tanpa melibatkan perasaan</label>
+            </div>
+
+            <!-- Soal 25 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 25</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Sebuah teks prosedur memiliki bagian tujuan yang sangat panjang (3 paragraf), tetapi bagian langkah-langkahnya hanya 2 kalimat. Analisis yang tepat terhadap teks tersebut adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal25" value="a"> a) Teks tersebut sudah seimbang dan ideal</label>
+                <label class="pilihan"><input type="radio" name="soal25" value="b"> b) Teks tersebut tidak efektif karena bagian langkah-langkah sebagai inti prosedur terlalu singkat dan tidak memadai</label>
+                <label class="pilihan"><input type="radio" name="soal25" value="c"> c) Teks tersebut merupakan teks deskripsi yang tersamar</label>
+                <label class="pilihan"><input type="radio" name="soal25" value="d"> d) Teks tersebut sudah sempurna karena tujuannya jelas</label>
+            </div>
+
+            <!-- Soal 26 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 26</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Manakah di antara kalimat berikut yang <em>tidak sesuai</em> dengan kaidah kebahasaan teks prosedur?
+                </div>
+                <label class="pilihan"><input type="radio" name="soal26" value="a"> a) "Aduk adonan hingga tercampur rata."</label>
+                <label class="pilihan"><input type="radio" name="soal26" value="b"> b) "Kemudian, tambahkan garam secukupnya."</label>
+                <label class="pilihan"><input type="radio" name="soal26" value="c"> c) "Sepertinya adonan ini sangat indah dan mempesona seperti lukisan Affandi."</label>
+                <label class="pilihan"><input type="radio" name="soal26" value="d"> d) "Pastikan oven telah panas sebelum memasukkan kue."</label>
+            </div>
+
+            <!-- Soal 27 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 27</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Tema "Buku-Buku Berbicara" dalam teks prosedur dapat diimplementasikan dalam kehidupan sehari-hari melalui kegiatan...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal27" value="a"> a) Menghitung jumlah buku di perpustakaan</label>
+                <label class="pilihan"><input type="radio" name="soal27" value="b"> b) Membuat resensi buku, merawat buku, dan mendiskusikan isi buku dengan teman</label>
+                <label class="pilihan"><input type="radio" name="soal27" value="c"> c) Membeli buku sebanyak-banyaknya tanpa membacanya</label>
+                <label class="pilihan"><input type="radio" name="soal27" value="d"> d) Menyimpan buku di lemari tertutup agar tidak rusak</label>
+            </div>
+
+            <!-- Soal 28 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 28</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Seorang siswa menulis teks deskripsi tentang "Perpustakaan Sekolahku" dengan hanya mencantumkan data: jumlah buku, jumlah rak, dan luas ruangan. Evaluasi yang tepat terhadap teks tersebut adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal28" value="a"> a) Teks tersebut sudah sempurna sebagai teks deskripsi</label>
+                <label class="pilihan"><input type="radio" name="soal28" value="b"> b) Teks tersebut lebih mirip laporan data; kurang memiliki unsur deskripsi yang hidup seperti citra indrawi dan majas</label>
+                <label class="pilihan"><input type="radio" name="soal28" value="c"> c) Teks tersebut merupakan teks prosedur yang baik</label>
+                <label class="pilihan"><input type="radio" name="soal28" value="d"> d) Teks tersebut tidak memiliki struktur apa pun</label>
+            </div>
+
+            <!-- Soal 29 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 29</span>
+                    <span class="badge hots">HOTS C6</span>
+                </div>
+                <div class="soal-text">
+                    Jika kamu diminta menggabungkan tema "Demi Keluarga" dan "Buku-Buku Berbicara" dalam satu karya tulis, bentuk teks yang paling tepat adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal29" value="a"> a) Teks prosedur tentang cara membeli buku</label>
+                <label class="pilihan"><input type="radio" name="soal29" value="b"> b) Teks deskripsi tentang "Ayah/Ibu yang Mengajarkanku Cinta Buku" — menggabungkan deskripsi sosok keluarga dengan nilai literasi</label>
+                <label class="pilihan"><input type="radio" name="soal29" value="c"> c) Teks prosedur tentang cara memasak untuk keluarga</label>
+                <label class="pilihan"><input type="radio" name="soal29" value="d"> d) Teks deskripsi tentang gedung perpustakaan</label>
+            </div>
+
+            <!-- Soal 30 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 30</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Mengapa bagian <em>penutup</em> dalam teks deskripsi bertema "Demi Keluarga" biasanya mengandung ungkapan emosional yang kuat?
+                </div>
+                <label class="pilihan"><input type="radio" name="soal30" value="a"> a) Karena penutup tidak penting dan hanya formalitas</label>
+                <label class="pilihan"><input type="radio" name="soal30" value="b"> b) Karena tema keluarga berkaitan erat dengan nilai emosional, sehingga penutup berfungsi memberikan penekanan kesan dan refleksi pribadi penulis</label>
+                <label class="pilihan"><input type="radio" name="soal30" value="c"> c) Karena pembaca tidak suka membaca deskripsi detail</label>
+                <label class="pilihan"><input type="radio" name="soal30" value="d"> d) Karena penulis kehabisan ide untuk menulis</label>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- BAGIAN C: PILIHAN GANDA KOMPLEKS (5 SOAL) -->
+        <!-- ============================================= -->
+        <div class="content-block">
+            <h2>✅ Bagian C – Pilihan Ganda Kompleks (5 Soal)</h2>
+            <div class="alert alert-success">
+                💡 <strong>Petunjuk:</strong> Pada bagian ini, Anda dapat memilih <strong>LEBIH DARI SATU jawaban yang benar</strong>. Centang semua jawaban yang dianggap benar. Setiap soal bernilai <strong>5 poin</strong> (nilai penuh jika semua jawaban benar tepat). Total: <strong>25 poin</strong>.
+            </div>
+
+            <!-- Soal 31 -->
+            <div class="soal-block kompleks">
+                <div class="soal-header">
+                    <span>Soal 31</span>
+                    <span class="badge kompleks">Kompleks</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Manakah yang termasuk <strong>ciri kebahasaan teks deskripsi</strong>? (Pilih semua yang benar)
+                </div>
+                <label class="pilihan"><input type="checkbox" name="soal31[]" value="a"> a) Menggunakan kata sifat (adjektiva) untuk menggambarkan objek</label>
+                <label class="pilihan"><input type="checkbox" name="soal31[]" value="b"> b) Menggunakan majas personifikasi, simile, atau hiperbola</label>
+                <label class="pilihan"><input type="checkbox" name="soal31[]" value="c"> c) Melibatkan citra indrawi (penglihatan, pendengaran, penciuman, dll.)</label>
+                <label class="pilihan"><input type="checkbox" name="soal31[]" value="d"> d) Menggunakan kalimat imperatif sebagai ciri utama</label>
+                <label class="pilihan"><input type="checkbox" name="soal31[]" value="e"> e) Menggambarkan ciri fisik dan nonfisik objek secara rinci</label>
+            </div>
+
+            <!-- Soal 32 -->
+            <div class="soal-block kompleks">
+                <div class="soal-header">
+                    <span>Soal 32</span>
+                    <span class="badge kompleks">Kompleks</span>
+                    <span class="badge hots">HOTS C4</span>
+                </div>
+                <div class="soal-text">
+                    Manakah yang termasuk <strong>struktur teks prosedur</strong>? (Pilih semua yang benar)
+                </div>
+                <label class="pilihan"><input type="checkbox" name="soal32[]" value="a"> a) Tujuan (pembuka)</label>
+                <label class="pilihan"><input type="checkbox" name="soal32[]" value="b"> b) Identifikasi</label>
+                <label class="pilihan"><input type="checkbox" name="soal32[]" value="c"> c) Material (alat dan bahan)</label>
+                <label class="pilihan"><input type="checkbox" name="soal32[]" value="d"> d) Deskripsi bagian</label>
+                <label class="pilihan"><input type="checkbox" name="soal32[]" value="e"> e) Langkah-langkah</label>
+            </div>
+
+            <!-- Soal 33 -->
+            <div class="soal-block kompleks">
+                <div class="soal-header">
+                    <span>Soal 33</span>
+                    <span class="badge kompleks">Kompleks</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Manakah kalimat berikut yang merupakan <strong>kalimat imperatif</strong>? (Pilih semua yang benar)
+                </div>
+                <label class="pilihan"><input type="checkbox" name="soal33[]" value="a"> a) "Potonglah kertas mengikuti garis yang telah ditentukan!"</label>
+                <label class="pilihan"><input type="checkbox" name="soal33[]" value="b"> b) "Buku itu sangat menarik untuk dibaca."</label>
+                <label class="pilihan"><input type="checkbox" name="soal33[]" value="c"> c) "Jangan letakkan buku di tempat lembap!"</label>
+                <label class="pilihan"><input type="checkbox" name="soal33[]" value="d"> d) "Apakah Anda suka membaca novel?"</label>
+                <label class="pilihan"><input type="checkbox" name="soal33[]" value="e"> e) "Bacalah buku dengan posisi duduk yang tegak!"</label>
+            </div>
+
+            <!-- Soal 34 -->
+            <div class="soal-block kompleks">
+                <div class="soal-header">
+                    <span>Soal 34</span>
+                    <span class="badge kompleks">Kompleks</span>
+                    <span class="badge hots">HOTS C5</span>
+                </div>
+                <div class="soal-text">
+                    Manakah yang merupakan <strong>perbedaan</strong> antara teks deskripsi dan teks prosedur? (Pilih semua yang benar)
+                </div>
+                <label class="pilihan"><input type="checkbox" name="soal34[]" value="a"> a) Teks deskripsi bertujuan menggambarkan objek, teks prosedur bertujuan menjelaskan langkah-langkah</label>
+                <label class="pilihan"><input type="checkbox" name="soal34[]" value="b"> b) Teks deskripsi menggunakan majas, teks prosedur menggunakan kalimat imperatif</label>
+                <label class="pilihan"><input type="checkbox" name="soal34[]" value="c"> c) Teks deskripsi memiliki struktur identifikasi-deskripsi bagian-penutup, teks prosedur memiliki struktur tujuan-material-langkah</label>
+                <label class="pilihan"><input type="checkbox" name="soal34[]" value="d"> d) Teks deskripsi selalu lebih panjang dari teks prosedur</label>
+                <label class="pilihan"><input type="checkbox" name="soal34[]" value="e"> e) Teks deskripsi melibatkan citra indrawi, teks prosedur melibatkan konjungsi temporal</label>
+            </div>
+
+            <!-- Soal 35 -->
+            <div class="soal-block kompleks">
+                <div class="soal-header">
+                    <span>Soal 35</span>
+                    <span class="badge kompleks">Kompleks</span>
+                    <span class="badge hots">HOTS C6</span>
+                </div>
+                <div class="soal-text">
+                    Manakah kegiatan berikut yang dapat mengembangkan kemampuan menulis <strong>teks deskripsi bertema "Demi Keluarga"</strong>? (Pilih semua yang benar)
+                </div>
+                <label class="pilihan"><input type="checkbox" name="soal35[]" value="a"> a) Mengamati anggota keluarga secara detail dan mencatat ciri fisik serta sifatnya</label>
+                <label class="pilihan"><input type="checkbox" name="soal35[]" value="b"> b) Mewawancarai anggota keluarga tentang pengalaman hidup mereka</label>
+                <label class="pilihan"><input type="checkbox" name="soal35[]" value="c"> c) Menghafal rumus matematika</label>
+                <label class="pilihan"><input type="checkbox" name="soal35[]" value="d"> d) Menulis jurnal harian tentang momen bersama keluarga</label>
+                <label class="pilihan"><input type="checkbox" name="soal35[]" value="e"> e) Membuat langkah-langkah memasak</label>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- BAGIAN D: BENAR / SALAH (5 SOAL) -->
+        <!-- ============================================= -->
+        <div class="content-block">
+            <h2>✔️❌ Bagian D – Benar / Salah (5 Soal)</h2>
+            <div class="alert alert-warning">
+                ⚠️ Tentukan apakah setiap pernyataan berikut <strong>BENAR</strong> atau <strong>SALAH</strong>! Setiap soal bernilai <strong>5 poin</strong>. Total: <strong>25 poin</strong>.
+            </div>
+
+            <table class="bs-table">
+                <tr>
+                    <th class="pernyataan">Pernyataan</th>
+                    <th class="pilihan-bs">Benar</th>
+                    <th class="pilihan-bs">Salah</th>
+                </tr>
+                <tr>
+                    <td><strong>36.</strong> Teks deskripsi memiliki tiga struktur utama: identifikasi, deskripsi bagian, dan penutup.</td>
+                    <td><label><input type="radio" name="soal36" value="benar"> Benar</label></td>
+                    <td><label><input type="radio" name="soal36" value="salah"> Salah</label></td>
+                </tr>
+                <tr>
+                    <td><strong>37.</strong> Kalimat imperatif adalah kalimat yang berisi pertanyaan untuk memancing minat pembaca.</td>
+                    <td><label><input type="radio" name="soal37" value="benar"> Benar</label></td>
+                    <td><label><input type="radio" name="soal37" value="salah"> Salah</label></td>
+                </tr>
+                <tr>
+                    <td><strong>38.</strong> Konjungsi temporal seperti "kemudian", "lalu", dan "selanjutnya" merupakan ciri khas teks prosedur.</td>
+                    <td><label><input type="radio" name="soal38" value="benar"> Benar</label></td>
+                    <td><label><input type="radio" name="soal38" value="salah"> Salah</label></td>
+                </tr>
+                <tr>
+                    <td><strong>39.</strong> Deskripsi imajinatif adalah teks deskripsi yang dibuat berdasarkan fakta yang sebenarnya tanpa melibatkan imajinasi penulis.</td>
+                    <td><label><input type="radio" name="soal39" value="benar"> Benar</label></td>
+                    <td><label><input type="radio" name="soal39" value="salah"> Salah</label></td>
+                </tr>
+                <tr>
+                    <td><strong>40.</strong> Tema "Demi Keluarga" dalam teks deskripsi mengangkat nilai pengorbanan, kasih sayang, dan kehangatan dalam keluarga.</td>
+                    <td><label><input type="radio" name="soal40" value="benar"> Benar</label></td>
+                    <td><label><input type="radio" name="soal40" value="salah"> Salah</label></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- BAGIAN E: ESSAY / URAIAN HOTS (5 SOAL) -->
+        <!-- ============================================= -->
+        <div class="content-block">
+            <h2>✍️ Bagian E – Essay / Uraian HOTS (5 Soal)</h2>
+            <div class="alert alert-warning">
+                ⚠️ Jawablah pertanyaan berikut dengan sistematis, gunakan bahasa baku, dan sertakan contoh! Setiap soal bernilai <strong>20 poin</strong>. Total: <strong>100 poin</strong>.
+            </div>
+
+            <!-- Essay 41 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 41</span>
+                    <span class="badge hots">HOTS C4 — Analisis</span>
+                </div>
+                <div class="soal-text">
+                    Analisislah perbedaan mendasar antara <strong>teks deskripsi</strong> dan <strong>teks prosedur</strong> ditinjau dari: (a) tujuan, (b) struktur, (c) kaidah kebahasaan, dan (d) jenis tema yang cocok. Sertakan contoh konkret masing-masing!
+                </div>
+                <textarea name="essay41" placeholder="Tulis jawaban analisis Anda di sini..." style="min-height: 200px;"></textarea>
+            </div>
+
+            <!-- Essay 42 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 42</span>
+                    <span class="badge hots">HOTS C5 — Evaluasi</span>
+                </div>
+                <div class="soal-text">
+                    Bacalah kutipan berikut!<br>
+                    <em>"Ibuku adalah wanita biasa. Ia tidak sekolah tinggi. Ia hanya bisa memasak dan menjahit. Tidak ada yang istimewa darinya."</em><br>
+                    Evaluasi kutipan tersebut sebagai bagian dari teks deskripsi bertema "Demi Keluarga"! Apakah kutipan tersebut sudah memenuhi kaidah teks deskripsi yang baik? Berikan alasan dan saran perbaikan!
+                </div>
+                <textarea name="essay42" placeholder="Tulis jawaban evaluasi Anda di sini..." style="min-height: 200px;"></textarea>
+            </div>
+
+            <!-- Essay 43 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 43</span>
+                    <span class="badge hots">HOTS C6 — Mencipta</span>
+                </div>
+                <div class="soal-text">
+                    Buatlah sebuah <strong>teks deskripsi</strong> singkat (minimal 3 paragraf) bertema <strong>"Demi Keluarga"</strong> yang menggambarkan salah satu anggota keluargamu. Pastikan teks memuat: (1) struktur lengkap (identifikasi, deskripsi bagian, penutup), (2) minimal 3 majas berbeda, dan (3) melibatkan minimal 3 citra indrawi!
+                </div>
+                <textarea name="essay43" placeholder="Tulis teks deskripsi Anda di sini..." style="min-height: 300px;"></textarea>
+            </div>
+
+            <!-- Essay 44 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 44</span>
+                    <span class="badge hots">HOTS C6 — Mencipta</span>
+                </div>
+                <div class="soal-text">
+                    Buatlah sebuah <strong>teks prosedur kompleks</strong> (minimal 7 langkah) bertema <strong>"Buku-Buku Berbicara"</strong> yang menjelaskan cara membuat <em>pojok baca kelas</em> di MTsN 6 Agam. Pastikan teks memuat: (1) struktur lengkap (tujuan, material, langkah-langkah, penutup), (2) minimal 5 kalimat imperatif, dan (3) minimal 3 konjungsi temporal!
+                </div>
+                <textarea name="essay44" placeholder="Tulis teks prosedur Anda di sini..." style="min-height: 300px;"></textarea>
+            </div>
+
+            <!-- Essay 45 -->
+            <div class="soal-block">
+                <div class="soal-header">
+                    <span>Soal 45</span>
+                    <span class="badge hots">HOTS C5 — Evaluasi</span>
+                </div>
+                <div class="soal-text">
+                    Di era digital, banyak siswa lebih memilih membaca melalui gawai daripada membaca buku cetak. Evaluasilah fenomena ini dikaitkan dengan tema "Buku-Buku Berbicara"! Menurutmu, apakah buku cetak masih relevan di era digital? Berikan argumentasi yang didukung oleh minimal 3 alasan logis!
+                </div>
+                <textarea name="essay45" placeholder="Tulis jawaban evaluasimu di sini..." style="min-height: 250px;"></textarea>
+            </div>
+        </div>
+
+        <!-- Hasil -->
+        <div class="hasil-section" id="hasilSection">
+            <h2>📊 Hasil Ujian Tengah Semester</h2>
+            <p>Selamat! Anda telah menyelesaikan UTS Bahasa Indonesia Kelas IX.</p>
+            <div class="score-grid">
+                <div class="score-card">
+                    <div class="label">Bagian A (Stimulus)</div>
+                    <div class="value" id="scoreA">0/100</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">Bagian B (PG)</div>
+                    <div class="value" id="scoreB">0/50</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">Bagian C (Kompleks)</div>
+                    <div class="value" id="scoreC">0/25</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">Bagian D (B/S)</div>
+                    <div class="value" id="scoreD">0/25</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">Bagian E (Essay)</div>
+                    <div class="value" id="scoreE">0/100</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">TOTAL</div>
+                    <div class="value" id="scoreTotal">0/300</div>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="kirimJawaban()">✉️ KIRIM & LIHAT HASIL</button>
+                <button class="btn btn-success" onclick="unduhPDF()">📥 UNDUH PDF</button>
+                <button class="btn btn-info" onclick="scrollToKunci()">🔑 LIHAT KUNCI JAWABAN</button>
+                <button class="btn btn-warning" onclick="kirimEmail()">✉️ Email Guru</button>
+                <button class="btn btn-secondary" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+            </div>
+        </div>
+
+        <!-- Kunci Jawaban -->
+        <div class="kunci-section" id="kunciSection">
+            <h2>🔑 Kunci Jawaban Ujian Tengah Semester</h2>
+            <p>Klik tombol di bawah untuk menampilkan kunci jawaban sebagai bahan evaluasi mandiri.</p>
+            <button class="kunci-toggle" onclick="toggleKunci()">🔓 TAMPILKAN / SEMBUNYIKAN KUNCI JAWABAN</button>
+
+            <div class="kunci-content" id="kunciContent">
+                <h4>📖 Bagian A — Soal Narasi Stimulus (20 Soal)</h4>
+                <ol>
+                    <li><strong>A</strong> — Paragraf pertama memperkenalkan lokasi dan keberadaan surau (identifikasi). <div class="pembahasan">Identifikasi adalah bagian pembuka yang mengenalkan objek.</div></li>
+                    <li><strong>B</strong> — Personifikasi ("saksi bisu") dan metafora. <div class="pembahasan">Surau diumpamakan sebagai "saksi bisu" yang dapat menyaksikan (personifikasi).</div></li>
+                    <li><strong>B</strong> — Penciuman ("aroma kayu tua bercampur wangi kemenyan") dan pendengaran ("suaranya yang serak namun merdu").</li>
+                    <li><strong>B</strong> — Teks menggambarkan konflik antara nilai tradisional dan modernitas. <div class="pembahasan">Evaluasi kritis melihat masalah utama yang diangkat penulis.</div></li>
+                    <li><strong>B</strong> — Kalimat yang mengandung janji pribadi dan warisan spiritual sesuai tema "Demi Keluarga".</li>
+                    <li><strong>B</strong> — "Pastikan daun benar-benar kering..." mengandung kata "pastikan" yang bersifat perintah.</li>
+                    <li><strong>C</strong> — "Keempat" dan "kelima" adalah konjungsi temporal berupa bilangan urutan.</li>
+                    <li><strong>B</strong> — EM4 perlu didiamkan agar mikroorganisme aktif; jika dilewati, proses penguraian lambat/gagal.</li>
+                    <li><strong>B</strong> — Verba material menunjukkan tindakan fisik: kumpulkan, cacah, campurkan, dll.</li>
+                    <li><strong>B</strong> — Menambahkan sublangkah membuat teks menjadi lebih kompleks dan detail.</li>
+                    <li><strong>D</strong> — November naik 27,1% (130/480×100%) — tertinggi dibanding bulan lain.</li>
+                    <li><strong>C</strong> — Program "Buku-Buku Berbicara" berkontribusi positif terhadap peningkatan minat baca.</li>
+                    <li><strong>B</strong> — Identifikasi dalam teks deskripsi berisi pengenalan objek/program.</li>
+                    <li><strong>A</strong> — Topik paling relevan dengan tema "Buku-Buku Berbicara" adalah cara menulis resensi buku.</li>
+                    <li><strong>B</strong> — "Seolah menari" adalah simile (perumpamaan menggunakan kata "seolah").</li>
+                    <li><strong>D</strong> — Penglihatan ("aroma khas", "daun jeruk dirobek") dan penciuman ("gurih minyak", "pedas cabai", "harum daun jeruk").</li>
+                    <li><strong>B</strong> — Nilai keteguhan menjaga warisan keluarga dan keikhlasan bekerja.</li>
+                    <li><strong>B</strong> — Teks prosedur tentang cara membuat keripik balado warisan keluarga.</li>
+                    <li><strong>B</strong> — Prosedur kompleks karena memiliki banyak langkah dan memerlukan material.</li>
+                    <li><strong>B</strong> — Podcast mengandung kesalahan dan kurang profesional tanpa editing.</li>
+                </ol>
+
+                <h4>📝 Bagian B — Pilihan Ganda Biasa (10 Soal)</h4>
+                <ol start="21">
+                    <li><strong>B</strong> — Teks tergolong deskripsi subjektif karena mengungkapkan kesan pribadi.</li>
+                    <li><strong>B</strong> — Kalimat pertama imperatif (perintah), kalimat kedua pasif (deklaratif).</li>
+                    <li><strong>B</strong> — Bilangan lebih efektif untuk langkah banyak dan kompleks agar urutan tegas.</li>
+                    <li><strong>B</strong> — Menggabungkan deskripsi fisik dengan pengalaman emosional dan citra indrawi.</li>
+                    <li><strong>B</strong> — Teks tidak efektif karena langkah-langkah sebagai inti terlalu singkat.</li>
+                    <li><strong>C</strong> — Kalimat C menggunakan majas (bukan ciri teks prosedur).</li>
+                    <li><strong>B</strong> — Membuat resensi, merawat buku, mendiskusikan isi buku.</li>
+                    <li><strong>B</strong> — Teks lebih mirip laporan data, kurang citra indrawi dan majas.</li>
+                    <li><strong>B</strong> — Teks deskripsi tentang "Ayah/Ibu yang Mengajarkanku Cinta Buku".</li>
+                    <li><strong>B</strong> — Tema keluarga berkaitan dengan nilai emosional, sehingga penutup berisi refleksi.</li>
+                </ol>
+
+                <h4>✅ Bagian C — Pilihan Ganda Kompleks (5 Soal)</h4>
+                <ol start="31">
+                    <li><strong>A, B, C, E</strong> — D salah karena kalimat imperatif adalah ciri teks prosedur, bukan deskripsi.</li>
+                    <li><strong>A, C, E</strong> — B (identifikasi) dan D (deskripsi bagian) adalah struktur teks deskripsi.</li>
+                    <li><strong>A, C, E</strong> — B adalah deklaratif, D adalah interogatif.</li>
+                    <li><strong>A, B, C, E</strong> — D salah karena panjang teks bukan pembeda utama.</li>
+                    <li><strong>A, B, D</strong> — C (menghafal rumus) dan E (memasak) tidak relevan dengan tema "Demi Keluarga".</li>
+                </ol>
+
+                <h4>✔️❌ Bagian D — Benar/Salah (5 Soal)</h4>
+                <ol start="36">
+                    <li><strong>BENAR</strong> — Tiga struktur teks deskripsi: identifikasi, deskripsi bagian, penutup.</li>
+                    <li><strong>SALAH</strong> — Kalimat imperatif berisi perintah, bukan pertanyaan. Kalimat pertanyaan disebut interogatif.</li>
+                    <li><strong>BENAR</strong> — Konjungsi temporal adalah ciri khas teks prosedur.</li>
+                    <li><strong>SALAH</strong> — Deskripsi imajinatif justru berdasarkan imajinasi, bukan fakta. Deskripsi faktual yang berdasarkan fakta.</li>
+                    <li><strong>BENAR</strong> — Tema "Demi Keluarga" mengangkat pengorbanan, kasih sayang, dan kehangatan.</li>
+                </ol>
+
+                <h4>✍️ Bagian E — Essay (5 Soal) — Pedoman Penilaian</h4>
+                <ol start="41">
+                    <li><strong>Soal 41 (20 poin):</strong> Jawaban harus memuat 4 aspek (tujuan, struktur, kaidah, tema) dengan contoh konkret. Skor: 5 poin per aspek.</li>
+                    <li><strong>Soal 42 (20 poin):</strong> Evaluasi harus menyebutkan kekurangan kutipan (kurang citra indrawi, majas, deskripsi detail) dan memberikan saran perbaikan. Skor: 10 poin evaluasi + 10 poin saran.</li>
+                    <li><strong>Soal 43 (20 poin):</strong> Teks harus memiliki struktur lengkap (6 poin), 3 majas (6 poin), 3 citra indrawi (6 poin), kesesuaian tema (2 poin).</li>
+                    <li><strong>Soal 44 (20 poin):</strong> Teks harus memiliki struktur lengkap (6 poin), 5 kalimat imperatif (5 poin), 3 konjungsi temporal (5 poin), minimal 7 langkah (4 poin).</li>
+                    <li><strong>Soal 45 (20 poin):</strong> Evaluasi harus memuat posisi jelas (5 poin), minimal 3 alasan logis (12 poin), dan kesimpulan (3 poin).</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+            <a href="index.html">🏠 Kembali ke Beranda</a>
+            <a href="2.html">📖 Kembali ke Bab 2</a>
+            <a href="4.html">Lanjut ke Bab 4 →</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>📖 Bahasa Indonesia Kelas IX</h4>
+                <p>Buku teks pelajaran untuk siswa MTs. Teori, contoh, dan aplikasi teks dalam kehidupan sehari-hari.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-section">
+                <h4>Buku</h4>
+                <a href="1.html">Bab 1 - Teks Deskripsi</a>
+                <a href="2.html">Bab 2 - Teks Prosedur</a>
+                <a href="3.html">UTS</a>
+                <a href="4.html">Bab 4 - Teks Eksposisi</a>
+                <a href="5.html">UAS</a>
+            </div>
+            <div class="footer-section">
+                <h4>Kontak</h4>
+                <a href="mailto:merisaeka@gmail.com">merisaeka@gmail.com</a>
+                <p>MTsN 6 Agam</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Merisa Eka Devianti, S.Ag. Hak cipta dilindungi.</p>
+            <p>Bahasa Indonesia Kelas IX — MTsN 6 Agam</p>
+        </div>
+    </footer>
+
+    <script>
+        // Kunci Jawaban
+        const kunciJawaban = {
+            // Bagian A
+            soal1: 'a', soal2: 'b', soal3: 'b', soal4: 'b', soal5: 'b',
+            soal6: 'b', soal7: 'c', soal8: 'b', soal9: 'b', soal10: 'b',
+            soal11: 'd', soal12: 'c', soal13: 'b', soal14: 'a',
+            soal15: 'b', soal16: 'd', soal17: 'b', soal18: 'b',
+            soal19: 'b', soal20: 'b',
+            // Bagian B
+            soal21: 'b', soal22: 'b', soal23: 'b', soal24: 'b', soal25: 'b',
+            soal26: 'c', soal27: 'b', soal28: 'b', soal29: 'b', soal30: 'b',
+            // Bagian D (Benar/Salah)
+            soal36: 'benar', soal37: 'salah', soal38: 'benar', soal39: 'salah', soal40: 'benar'
+        };
+
+        // Kunci Jawaban Kompleks (bagian C)
+        const kunciKompleks = {
+            soal31: ['a', 'b', 'c', 'e'],
+            soal32: ['a', 'c', 'e'],
+            soal33: ['a', 'c', 'e'],
+            soal34: ['a', 'b', 'c', 'e'],
+            soal35: ['a', 'b', 'd']
+        };
+
+        // Hitung Skor Bagian A & B (Pilihan Ganda Biasa)
+        function hitungSkorPGBiasa() {
+            let benar = 0;
+            for (let i = 1; i <= 30; i++) {
+                const jawaban = document.querySelector(`input[name="soal${i}"]:checked`);
+                if (jawaban && jawaban.value === kunciJawaban[`soal${i}`]) {
+                    benar++;
+                }
+            }
+            return benar * 5;
+        }
+
+        // Hitung Skor Bagian A saja (soal 1-20)
+        function hitungSkorBagianA() {
+            let benar = 0;
+            for (let i = 1; i <= 20; i++) {
+                const jawaban = document.querySelector(`input[name="soal${i}"]:checked`);
+                if (jawaban && jawaban.value === kunciJawaban[`soal${i}`]) {
+                    benar++;
+                }
+            }
+            return benar * 5;
+        }
+
+        // Hitung Skor Bagian B saja (soal 21-30)
+        function hitungSkorBagianB() {
+            let benar = 0;
+            for (let i = 21; i <= 30; i++) {
+                const jawaban = document.querySelector(`input[name="soal${i}"]:checked`);
+                if (jawaban && jawaban.value === kunciJawaban[`soal${i}`]) {
+                    benar++;
+                }
+            }
+            return benar * 5;
+        }
+
+        // Hitung Skor Bagian C (Pilihan Ganda Kompleks)
+        function hitungSkorKompleks() {
+            let totalSkor = 0;
+            for (let i = 31; i <= 35; i++) {
+                const checkboxes = document.querySelectorAll(`input[name="soal${i}[]"]:checked`);
+                const jawabanSiswa = Array.from(checkboxes).map(cb => cb.value).sort();
+                const jawabanBenar = kunciKompleks[`soal${i}`].sort();
+
+                // Nilai penuh jika jawaban sama persis
+                if (JSON.stringify(jawabanSiswa) === JSON.stringify(jawabanBenar)) {
+                    totalSkor += 5;
+                }
+            }
+            return totalSkor;
+        }
+
+        // Hitung Skor Bagian D (Benar/Salah)
+        function hitungSkorBenarSalah() {
+            let benar = 0;
+            for (let i = 36; i <= 40; i++) {
+                const jawaban = document.querySelector(`input[name="soal${i}"]:checked`);
+                if (jawaban && jawaban.value === kunciJawaban[`soal${i}`]) {
+                    benar++;
+                }
+            }
+            return benar * 5;
+        }
+
+        // Kirim Jawaban
+        function kirimJawaban() {
+            const nama = document.getElementById('nama').value;
+            const nis = document.getElementById('nis').value;
+
+            if (!nama || !nis) {
+                alert('⚠️ Mohon lengkapi Nama Lengkap dan NIS terlebih dahulu!');
+                return;
+            }
+
+            // Cek soal PG biasa (1-30)
+            let belumDijawab = [];
+            for (let i = 1; i <= 30; i++) {
+                const jawaban = document.querySelector(`input[name="soal${i}"]:checked`);
+                if (!jawaban) belumDijawab.push(i);
+            }
+
+            if (belumDijawab.length > 0) {
+                alert(`⚠️ Soal pilihan ganda nomor ${belumDijawab.join(', ')} belum dijawab!`);
+                return;
+            }
+
+            // Cek soal B/S (36-40)
+            let belumBS = [];
+            for (let i = 36; i <= 40; i++) {
+                const jawaban = document.querySelector(`input[name="soal${i}"]:checked`);
+                if (!jawaban) belumBS.push(i);
+            }
+
+            if (belumBS.length > 0) {
+                alert(`⚠️ Soal Benar/Salah nomor ${belumBS.join(', ')} belum dijawab!`);
+                return;
+            }
+
+            // Cek essay
+            for (let i = 41; i <= 45; i++) {
+                const essay = document.querySelector(`textarea[name="essay${i}"]`);
+                if (!essay.value.trim()) {
+                    alert(`⚠️ Essay nomor ${i} belum diisi!`);
+                    return;
+                }
+            }
+
+            // Hitung skor
+            const skorA = hitungSkorBagianA();
+            const skorB = hitungSkorBagianB();
+            const skorC = hitungSkorKompleks();
+            const skorD = hitungSkorBenarSalah();
+            const skorE = 70; // Default nilai essay (penilaian guru)
+            const skorTotal = skorA + skorB + skorC + skorD + skorE;
+
+            document.getElementById('scoreA').textContent = `${skorA}/100`;
+            document.getElementById('scoreB').textContent = `${skorB}/50`;
+            document.getElementById('scoreC').textContent = `${skorC}/25`;
+            document.getElementById('scoreD').textContent = `${skorD}/25`;
+            document.getElementById('scoreE').textContent = `${skorE}/100`;
+            document.getElementById('scoreTotal').textContent = `${skorTotal}/300`;
+
+            const hasilSection = document.getElementById('hasilSection');
+            hasilSection.style.display = 'block';
+            hasilSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleKunci() {
+            const content = document.getElementById('kunciContent');
+            content.classList.toggle('show');
+        }
+
+        function scrollToKunci() {
+            document.getElementById('kunciSection').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(toggleKunci, 500);
+        }
+
+        function unduhPDF() {
+            alert('📥 Fitur unduh PDF akan segera aktif. Silakan gunakan Ctrl+P untuk mencetak halaman ini sebagai PDF.');
+        }
+
+        function kirimEmail() {
+            const nama = document.getElementById('nama').value || 'Siswa';
+            const subject = encodeURIComponent(`Hasil UTS Bahasa Indonesia - ${nama}`);
+            const body = encodeURIComponent(`Yth. Ibu Merisa Eka Devianti, S.Ag,\n\nBerikut hasil UTS Bahasa Indonesia Kelas IX (HOTS) atas nama: ${nama}.\n\nSilakan lihat lampiran untuk jawaban lengkap.\n\nTerima kasih.`);
+            window.open(`mailto:merisaeka@gmail.com?subject=${subject}&body=${body}`);
+        }
+
+        function mulaiUlang() {
+            if (confirm('🔄 Yakin ingin mengulang ujian? Semua jawaban akan dihapus.')) {
+                location.reload();
+            }
+        }
+
+        // Set tanggal hari ini
+        document.getElementById('tanggal').valueAsDate = new Date();
+    </script>
+
+</body>
+</html>

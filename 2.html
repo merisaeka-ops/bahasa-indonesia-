@@ -1,0 +1,885 @@
+<!-- File: 2.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2 - Teks Prosedur (Buku-Buku Berbicara) | Bahasa Indonesia Kelas IX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: #e8eef7;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #d0d9e8;
+        }
+
+        .breadcrumb a {
+            color: #1e3c72;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 0.5rem;
+        }
+
+        /* Hero Bab */
+        .bab-hero {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .bab-hero .bab-label {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .bab-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bab-hero .tema {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        .bab-hero .deskripsi {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .bab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .bab-nav a {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background: white;
+            color: #11998e;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .bab-nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .bab-nav a.primary {
+            background: #f39c12;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .content-block {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .content-block h2 {
+            color: #1e3c72;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #11998e;
+        }
+
+        .content-block h3 {
+            color: #2a5298;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .content-block p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .content-block ul, .content-block ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .content-block li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff5e6, #ffe8cc);
+            border-left: 5px solid #f39c12;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box h4 {
+            color: #e67e22;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #e8f4fd;
+            border-left: 5px solid #3498db;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .info-box h4 {
+            color: #2980b9;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: #f0faf5;
+            border-left: 5px solid #11998e;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            border-radius: 5px;
+        }
+
+        /* Table */
+        .content-block table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .content-block th {
+            background: #1e3c72;
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        .content-block td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .content-block tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Contoh Teks */
+        .contoh-teks {
+            background: #f8f9fa;
+            border: 2px dashed #11998e;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            font-style: italic;
+            line-height: 2;
+        }
+
+        .contoh-teks .judul-contoh {
+            text-align: center;
+            font-weight: bold;
+            font-style: normal;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Poin Penting */
+        .poin-penting {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .poin-penting h2 {
+            color: white;
+            border-bottom: 3px solid #f39c12;
+        }
+
+        .poin-penting ul {
+            margin-left: 1.5rem;
+        }
+
+        .poin-penting li {
+            margin-bottom: 0.7rem;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .bottom-nav a {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem 1.5rem;
+            background: white;
+            color: #1e3c72;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, background 0.3s;
+            font-weight: bold;
+        }
+
+        .bottom-nav a:hover {
+            transform: translateY(-3px);
+            background: #1e3c72;
+            color: white;
+        }
+
+        .bottom-nav a.ujian {
+            background: #f39c12;
+            color: white;
+        }
+
+        .bottom-nav a.ujian:hover {
+            background: #e67e22;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bab-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .bab-hero .tema {
+                font-size: 1.1rem;
+            }
+
+            .content-block {
+                padding: 1.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">📖 Bahasa Indonesia Kelas IX</div>
+            <ul>
+                <li><a href="index.html#beranda">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang Buku</a></li>
+                <li><a href="index.html#bab">Daftar Bab</a></li>
+                <li><a href="index.html#penulis">Penulis</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">🏠 Beranda</a>
+        <span>|</span>
+        <a href="index.html#bab">Daftar Bab</a>
+        <span>|</span>
+        <strong>Bab 2 - Teks Prosedur</strong>
+    </div>
+
+    <!-- Hero Bab -->
+    <section class="bab-hero">
+        <div class="bab-label">BAB 2</div>
+        <h1>Teks Prosedur</h1>
+        <p class="tema">📚 Tema: Buku-Buku Berbicara 📚</p>
+        <p class="deskripsi">
+            Memahami konsep, struktur, kaidah kebahasaan, dan langkah-langkah menyusun teks prosedur 
+            yang mampu menjelaskan cara melakukan sesuatu secara sistematis dan jelas, 
+            dengan tema yang mengangkat dunia literasi: buku-buku yang berbicara.
+        </p>
+        <div class="bab-nav">
+            <a href="index.html">🏠 Beranda</a>
+            <a href="uji-formatif-2.html" class="primary">📝 Uji Formatif Bab 2</a>
+            <a href="3.html">Bab Selanjutnya →</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- A. Pengertian Teks Prosedur -->
+        <div class="content-block">
+            <h2>A. Pengertian Teks Prosedur</h2>
+            <p>
+                <strong>Teks prosedur</strong> adalah teks yang berisi langkah-langkah atau tahapan 
+                yang harus dilakukan untuk mencapai suatu tujuan, membuat sesuatu, atau melakukan 
+                suatu kegiatan secara sistematis dan berurutan.
+            </p>
+            <p>
+                Kata <em>"prosedur"</em> berasal dari bahasa Inggris <em>procedure</em> yang berarti 
+                urutan tahapan kegiatan untuk menyelesaikan suatu pekerjaan. Teks prosedur bertujuan 
+                memberikan panduan yang jelas agar pembaca dapat mengikuti langkah-langkah tersebut 
+                dengan tepat dan memperoleh hasil yang diharapkan.
+            </p>
+
+            <div class="highlight-box">
+                <h4>💡 Tujuan Teks Prosedur</h4>
+                <p>
+                    Menjelaskan langkah-langkah atau tahapan kegiatan yang harus dilakukan secara 
+                    berurutan agar pembaca dapat mengikuti dan menyelesaikan suatu pekerjaan dengan 
+                    tepat, efisien, dan memperoleh hasil yang diharapkan.
+                </p>
+            </div>
+
+            <h3>Menurut Para Ahli</h3>
+            <ul>
+                <li><strong>Kemendikbud:</strong> Teks prosedur adalah teks yang bertujuan menjelaskan cara membuat, menggunakan, atau melakukan sesuatu melalui langkah-langkah yang berurutan.</li>
+                <li><strong>Keraf (2004):</strong> Prosedur adalah urutan tahapan atau langkah-langkah yang harus ditempuh untuk mencapai suatu tujuan tertentu.</li>
+                <li><strong>Tarigan (2008):</strong> Teks prosedur adalah teks yang memberikan petunjuk atau arahan tentang cara melakukan sesuatu secara sistematis.</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>📌 Ciri Umum Teks Prosedur</h4>
+                <ul>
+                    <li>Menggunakan <strong>pola kalimat perintah</strong> (imperatif)</li>
+                    <li>Memiliki <strong>langkah-langkah yang sistematis</strong> dan berurutan</li>
+                    <li>Menggunakan <strong>konjungsi temporal</strong> (kemudian, lalu, selanjutnya)</li>
+                    <li>Bersifat <strong>objektif</strong> dan <strong>logis</strong></li>
+                    <li>Menyebutkan <strong>material/alat</strong> yang dibutuhkan (jika ada)</li>
+                    <li>Menggunakan <strong>verba material</strong> dan <strong>verba tingkah laku</strong></li>
+                    <li>Bersifat <strong>akurat</strong> dan <strong>universal</strong> (dapat diikuti siapa saja)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- B. Struktur Teks Prosedur -->
+        <div class="content-block">
+            <h2>B. Struktur Teks Prosedur</h2>
+            <p>
+                Teks prosedur yang baik disusun dengan struktur yang sistematis. Menurut Kurikulum 2013, 
+                teks prosedur memiliki tiga bagian utama, yaitu:
+            </p>
+
+            <h3>1. Tujuan (Pembuka)</h3>
+            <p>
+                Bagian pembuka yang berisi <strong>pengantar</strong> atau <strong>latar belakang</strong> 
+                mengenai apa yang akan dibuat atau dilakukan. Bagian ini menjelaskan mengapa prosedur 
+                tersebut penting dan apa manfaatnya bagi pembaca.
+            </p>
+            <p><strong>Contoh:</strong></p>
+            <div class="quote-box">
+                "Buku adalah jendela dunia. Agar buku tetap awet dan dapat dinikmati dalam waktu 
+                lama, kita perlu merawatnya dengan baik. Berikut adalah langkah-langkah merawat 
+                buku agar tidak mudah rusak..."
+            </div>
+
+            <h3>2. Material (Alat dan Bahan)</h3>
+            <p>
+                Bagian yang berisi <strong>daftar alat dan bahan</strong> yang dibutuhkan untuk 
+                melakukan suatu kegiatan. Tidak semua teks prosedur memiliki bagian ini — hanya 
+                teks prosedur yang berkaitan dengan pembuatan atau penggunaan sesuatu.
+            </p>
+            <p><strong>Contoh:</strong></p>
+            <div class="quote-box">
+                <strong>Alat dan bahan yang dibutuhkan:</strong><br>
+                • Kain lap bersih atau kemoceng<br>
+                • Plastik pelindung buku (cover plastik)<br>
+                • Lem kertas (jika ada halaman lepas)<br>
+                • Rak buku yang bersih dan kering<br>
+                • Kapur barus (opsional, untuk mencegah ngengat)
+            </div>
+
+            <h3>3. Langkah-Langkah</h3>
+            <p>
+                Bagian inti yang berisi <strong>urutan tahapan</strong> yang harus dilakukan secara 
+                berurutan untuk mencapai tujuan. Bagian ini merupakan bagian terpenting dalam teks 
+                prosedur dan harus ditulis dengan jelas, rinci, dan mudah dipahami.
+            </p>
+            <p><strong>Contoh:</strong></p>
+            <div class="quote-box">
+                <strong>Langkah-langkah merawat buku:</strong><br>
+                1. Bersihkan sampul buku dengan kain lap bersih secara lembut.<br>
+                2. Pasang cover plastik pada setiap buku untuk melindungi sampul.<br>
+                3. Simpan buku di rak dalam posisi tegak, jangan ditumpuk terlalu rapat.<br>
+                4. Jauhkan buku dari sinar matahari langsung dan kelembapan.<br>
+                5. Bersihkan buku dari debu minimal seminggu sekali.
+            </div>
+
+            <table>
+                <tr>
+                    <th>Struktur</th>
+                    <th>Isi</th>
+                    <th>Fungsi</th>
+                </tr>
+                <tr>
+                    <td><strong>Tujuan</strong></td>
+                    <td>Pengantar dan latar belakang</td>
+                    <td>Memberikan gambaran awal tentang prosedur</td>
+                </tr>
+                <tr>
+                    <td><strong>Material</strong></td>
+                    <td>Daftar alat dan bahan</td>
+                    <td>Menyiapkan kebutuhan sebelum memulai</td>
+                </tr>
+                <tr>
+                    <td><strong>Langkah-Langkah</strong></td>
+                    <td>Urutan tahapan kegiatan</td>
+                    <td>Panduan utama untuk mencapai tujuan</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- C. Kaidah Kebahasaan -->
+        <div class="content-block">
+            <h2>C. Kaidah Kebahasaan Teks Prosedur</h2>
+            <p>
+                Teks prosedur memiliki ciri kebahasaan khas yang membedakannya dengan jenis teks lainnya. 
+                Berikut adalah kaidah kebahasaan yang sering muncul dalam teks prosedur:
+            </p>
+
+            <h3>1. Kalimat Imperatif (Perintah)</h3>
+            <p>
+                Kalimat yang berisi perintah, larangan, atau ajakan. Kalimat ini merupakan ciri utama 
+                teks prosedur.
+            </p>
+            <p><strong>Contoh:</strong></p>
+            <ul>
+                <li><em>"Potonglah kertas mengikuti garis yang telah ditentukan!"</em></li>
+                <li><em>"Jangan letakkan buku di tempat lembap!"</em></li>
+                <li><em>"Bacalah buku dengan posisi duduk yang tegak!"</em></li>
+            </ul>
+
+            <h3>2. Kalimat Deklaratif (Pernyataan)</h3>
+            <p>
+                Kalimat yang berisi pernyataan atau informasi untuk memperjelas langkah-langkah.
+            </p>
+            <p><strong>Contoh:</strong></p>
+            <ul>
+                <li><em>"Buku yang baik adalah buku yang terawat dengan rapi."</em></li>
+                <li><em>"Perpustakaan sekolah menyediakan berbagai jenis buku."</em></li>
+            </ul>
+
+            <h3>3. Kalimat Interogatif (Pertanyaan)</h3>
+            <p>
+                Kalimat yang berisi pertanyaan, biasanya digunakan untuk memancing minat pembaca.
+            </p>
+            <p><strong>Contoh:</strong></p>
+            <ul>
+                <li><em>"Apakah Anda ingin buku kesayangan Anda awet bertahun-tahun?"</em></li>
+                <li><em>"Tahukah Anda cara membuat resensi buku yang baik?"</em></li>
+            </ul>
+
+            <h3>4. Konjungsi Temporal (Waktu)</h3>
+            <p>
+                Kata hubung yang menunjukkan urutan waktu, digunakan untuk menghubungkan langkah-langkah.
+            </p>
+            <p><strong>Contoh:</strong> <em>kemudian, lalu, selanjutnya, setelah itu, berikutnya, pertama, terakhir</em></p>
+            <div class="quote-box">
+                "<strong>Pertama</strong>, siapkan alat dan bahan. <strong>Kemudian</strong>, 
+                potong kertas sesuai ukuran. <strong>Selanjutnya</strong>, lipat kertas menjadi dua. 
+                <strong>Terakhir</strong>, jilid buku dengan rapi."
+            </div>
+
+            <h3>5. Verba Material dan Tingkah Laku</h3>
+            <p>
+                <strong>Verba material</strong> adalah kata kerja yang menunjukkan tindakan fisik.
+                <br><em>Contoh: potong, lipat, ambil, masukkan, pasang, bersihkan, simpan.</em>
+            </p>
+            <p>
+                <strong>Verba tingkah laku</strong> adalah kata kerja yang menunjukkan tindakan 
+                dengan kata-kata.
+                <br><em>Contoh: bacalah, perhatikan, yakini, setujulah.</em>
+            </p>
+
+            <h3>6. Verba Aktif dan Pasif</h3>
+            <p>
+                <strong>Verba aktif</strong> menggunakan imbuhan me- atau ber-.
+                <br><em>Contoh: membaca, menulis, menyimpan, merawat.</em>
+            </p>
+            <p>
+                <strong>Verba pasif</strong> menggunakan imbuhan di- atau ter-.
+                <br><em>Contoh: dibaca, ditulis, disimpan, dirawat.</em>
+            </p>
+
+            <h3>7. Kata Keterangan</h3>
+            <p>
+                Memberikan informasi tambahan mengenai waktu, tempat, cara, atau tujuan.
+            </p>
+            <ul>
+                <li><strong>Keterangan waktu:</strong> <em>selama 10 menit, pada pagi hari</em></li>
+                <li><strong>Keterangan tempat:</strong> <em>di rak buku, di perpustakaan</em></li>
+                <li><strong>Keterangan cara:</strong> <em>dengan hati-hati, secara perlahan</em></li>
+                <li><strong>Keterangan tujuan:</strong> <em>agar awet, supaya tidak rusak</em></li>
+            </ul>
+
+            <h3>8. Bilangan (Numerus)</h3>
+            <p>
+                Digunakan untuk menunjukkan urutan atau jumlah.
+            </p>
+            <p><strong>Contoh:</strong> <em>pertama, kedua, ketiga; satu lembar, dua buah, tiga buah</em></p>
+        </div>
+
+        <!-- D. Jenis-Jenis Teks Prosedur -->
+        <div class="content-block">
+            <h2>D. Jenis-Jenis Teks Prosedur</h2>
+            <p>Teks prosedur dapat dibedakan menjadi beberapa jenis berdasarkan sifat dan tujuannya:</p>
+
+            <h3>1. Berdasarkan Sifat Langkah</h3>
+            <ul>
+                <li>
+                    <strong>Teks Prosedur Sederhana:</strong>
+                    <br>Prosedur yang hanya memiliki dua atau tiga langkah saja.
+                    <br><em>Contoh: Cara menyalakan lampu, cara memasukkan kartu ke ATM.</em>
+                </li>
+                <li>
+                    <strong>Teks Prosedur Kompleks:</strong>
+                    <br>Prosedur yang memiliki banyak langkah dan dapat terdiri atas langkah-langkah 
+                    yang bercabang.
+                    <br><em>Contoh: Cara membuat KTP, cara mengurus paspor, cara membuat resensi buku.</em>
+                </li>
+                <li>
+                    <strong>Teks Prosedur Protokol:</strong>
+                    <br>Prosedur yang langkah-langkahnya sederhana dan mudah dipahami karena 
+                    pembaca dapat memahami langsung dari langkah pertama tanpa harus membaca 
+                    langkah berikutnya.
+                    <br><em>Contoh: Cara menggunakan microwave, cara mengoperasikan mesin cuci.</em>
+                </li>
+            </ul>
+
+            <h3>2. Berdasarkan Tujuan</h3>
+            <ul>
+                <li>
+                    <strong>Prosedur Pembuatan:</strong> Menjelaskan cara membuat sesuatu.
+                    <br><em>Contoh: Cara membuat bookmark, cara menjilid buku.</em>
+                </li>
+                <li>
+                    <strong>Prosedur Penggunaan:</strong> Menjelaskan cara menggunakan suatu alat.
+                    <br><em>Contoh: Cara menggunakan kamus, cara menggunakan perpustakaan digital.</em>
+                </li>
+                <li>
+                    <strong>Prosedur Aktivitas:</strong> Menjelaskan cara melakukan suatu kegiatan.
+                    <br><em>Contoh: Cara merawat buku, cara membuat resensi, cara meminjam buku.</em>
+                </li>
+            </ul>
+
+            <div class="info-box">
+                <h4>📚 Tema "Buku-Buku Berbicara"</h4>
+                <p>
+                    Pada Bab 2 ini, kita akan fokus pada teks prosedur bertema <strong>"Buku-Buku Berbicara"</strong> — 
+                    sebuah tema yang mengangkat dunia literasi, perpustakaan, dan cara memanfaatkan 
+                    buku sebagai sumber ilmu. Tema ini mengajak kita untuk lebih mencintai buku 
+                    dan memahami cara merawat, menggunakan, serta mengolah buku dengan baik.
+                </p>
+            </div>
+        </div>
+
+        <!-- E. Langkah-Langkah Menulis -->
+        <div class="content-block">
+            <h2>E. Langkah-Langkah Menulis Teks Prosedur</h2>
+            <p>
+                Untuk menghasilkan teks prosedur yang baik, ikuti langkah-langkah berikut:
+            </p>
+
+            <ol>
+                <li>
+                    <strong>Tentukan Tujuan dan Judul Teks</strong>
+                    <br>Tetapkan apa yang akan dibuat atau dilakukan. Contoh: "Cara Merawat Buku 
+                    agar Tetap Awet" atau "Cara Membuat Resensi Buku".
+                </li>
+                <li>
+                    <strong>Tentukan Sasaran Pembaca</strong>
+                    <br>Siapa yang akan membaca teks ini? Anak-anak, remaja, atau umum? 
+                    Hal ini akan memengaruhi bahasa yang digunakan.
+                </li>
+                <li>
+                    <strong>Kumpulkan Informasi dan Observasi</strong>
+                    <br>Lakukan pengamatan atau riset tentang langkah-langkah yang benar. 
+                    Catat setiap tahapan secara detail.
+                </li>
+                <li>
+                    <strong>Identifikasi Alat dan Bahan</strong>
+                    <br>Daftar semua alat dan bahan yang dibutuhkan agar pembaca dapat 
+                    menyiapkannya terlebih dahulu.
+                </li>
+                <li>
+                    <strong>Susun Kerangka Teks</strong>
+                    <br>Buat kerangka berdasarkan struktur: Tujuan → Material → Langkah-Langkah. 
+                    Urutkan langkah secara logis dan sistematis.
+                </li>
+                <li>
+                    <strong>Kembangkan Kerangka Menjadi Teks Utuh</strong>
+                    <br>Tulis teks dengan menggunakan kalimat imperatif, konjungsi temporal, 
+                    dan verba material. Pastikan setiap langkah jelas dan mudah diikuti.
+                </li>
+                <li>
+                    <strong>Tambahkan Penutup</strong>
+                    <br>Berikan kalimat penutup yang berisi harapan, ucapan selamat, atau 
+                    informasi tambahan tentang hasil yang akan diperoleh.
+                </li>
+                <li>
+                    <strong>Sunting dan Perbaiki Teks</strong>
+                    <br>Baca kembali teks, perbaiki ejaan, tata bahasa, dan kelengkapan langkah. 
+                    Pastikan urutan logis dan tidak ada langkah yang terlewat.
+                </li>
+            </ol>
+        </div>
+
+        <!-- F. Contoh Teks Prosedur -->
+        <div class="content-block">
+            <h2>F. Contoh Teks Prosedur Bertema "Buku-Buku Berbicara"</h2>
+            <p>
+                Berikut contoh teks prosedur yang menjelaskan cara membuat resensi buku dengan tema 
+                <strong>"Buku-Buku Berbicara"</strong>. Perhatikan struktur dan kaidah kebahasaannya.
+            </p>
+
+            <div class="contoh-teks">
+                <div class="judul-contoh">CARA MEMBUAT RESENSI BUKU YANG MENARIK</div>
+                <p>
+                    <strong>[Tujuan]</strong> Buku adalah jendela dunia. Melalui buku, kita dapat 
+                    menjelajah tempat yang belum pernah dikunjungi, mengenal tokoh yang belum pernah 
+                    ditemui, dan memahami ilmu yang belum pernah dipelajari. Namun, tidak semua orang 
+                    memiliki waktu untuk membaca seluruh isi buku. Oleh karena itu, resensi buku 
+                    menjadi solusi bagi pembaca untuk mendapatkan gambaran umum tentang isi buku 
+                    sebelum memutuskan untuk membacanya. Berikut adalah langkah-langkah membuat 
+                    resensi buku yang baik dan menarik.
+                </p>
+                <p>
+                    <strong>[Material]</strong><br>
+                    Alat dan bahan yang dibutuhkan:<br>
+                    • Buku yang akan diresensi (baca sampai tuntas)<br>
+                    • Pensil dan buku catatan (untuk mencatat poin penting)<br>
+                    • Kertas atau perangkat komputer<br>
+                    • Kamus (opsional, untuk mencari makna kata sulit)
+                </p>
+                <p>
+                    <strong>[Langkah-Langkah]</strong><br>
+                    1. <strong>Bacalah buku secara keseluruhan</strong> dengan saksama. Jangan 
+                    melewatkan satu bab pun agar memahami alur dan isi buku secara utuh.<br>
+                    2. <strong>Catatlah identitas buku</strong>, meliputi judul, penulis, penerbit, 
+                    tahun terbit, tebal halaman, dan harga buku.<br>
+                    3. <strong>Buatlah ringkasan isi buku</strong> dalam beberapa paragraf. 
+                    Fokus pada ide pokok setiap bab tanpa menceritakan secara detail.<br>
+                    4. <strong>Uraikan kelebihan buku</strong>, seperti gaya bahasa yang menarik, 
+                    alur yang runtut, atau isi yang inspiratif.<br>
+                    5. <strong>Uraikan kekurangan buku</strong>, seperti ada bagian yang kurang 
+                    jelas, typo, atau isi yang berulang.<br>
+                    6. <strong>Berikan rekomendasi</strong> kepada pembaca: buku ini cocok untuk 
+                    siapa? Remaja, pelajar, atau umum?<br>
+                    7. <strong>Susunlah resensi</strong> dengan struktur: identitas buku, pendahuluan, 
+                    sinopsis, kelebihan-kekurangan, dan penutup.<br>
+                    8. <strong>Bacalah kembali resensi</strong> dan perbaiki ejaan, tata bahasa, 
+                    serta kelengkapan isinya.
+                </p>
+                <p>
+                    <strong>[Penutup]</strong> Dengan mengikuti langkah-langkah di atas, Anda akan 
+                    mampu membuat resensi buku yang informatif dan menarik. Selamat mencoba, dan 
+                    biarkan buku-buku berbicara melalui tulisan Anda!
+                </p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>🔍 Analisis Singkat</h4>
+                <ul>
+                    <li><strong>Tujuan:</strong> Paragraf 1 — menjelaskan pentingnya resensi buku</li>
+                    <li><strong>Material:</strong> Daftar alat dan bahan yang dibutuhkan</li>
+                    <li><strong>Langkah-Langkah:</strong> 8 langkah berurutan dari membaca buku sampai menyunting resensi</li>
+                    <li><strong>Kalimat Imperatif:</strong> "Bacalah buku secara keseluruhan", "Catatlah identitas buku"</li>
+                    <li><strong>Konjungsi Temporal:</strong> Penggunaan nomor urut (1, 2, 3, ...) sebagai penanda urutan</li>
+                    <li><strong>Verba Material:</strong> membaca, mencatat, membuat, menguraikan, menyusun</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Poin Penting -->
+        <div class="poin-penting">
+            <h2>📌 Poin Penting untuk Ujian</h2>
+            <ul>
+                <li>Pahami <strong>pengertian teks prosedur</strong> dan tujuannya.</li>
+                <li>Hafalkan <strong>tiga struktur teks prosedur</strong>: Tujuan, Material, Langkah-Langkah.</li>
+                <li>Kuasai <strong>kaidah kebahasaan</strong>: kalimat imperatif, konjungsi temporal, verba material, verba tingkah laku.</li>
+                <li>Mampu <strong>membedakan jenis-jenis teks prosedur</strong> (sederhana, kompleks, protokol).</li>
+                <li>Pahami <strong>langkah-langkah menulis teks prosedur</strong> secara sistematis.</li>
+                <li>Mampu <strong>menganalisis struktur dan kebahasaan</strong> dari sebuah teks prosedur.</li>
+                <li>Siapkan <strong>contoh teks prosedur bertema "Buku-Buku Berbicara"</strong> sebagai bahan latihan.</li>
+                <li>Perhatikan penggunaan <strong>kalimat perintah, konjungsi temporal, dan verba aktif-pasif</strong> dalam teks.</li>
+                <li>Pahami perbedaan <strong>kalimat imperatif, deklaratif, dan interogatif</strong> dalam teks prosedur.</li>
+            </ul>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="index.html">🏠 Kembali ke Beranda</a>
+            <a href="uji-formatif-2.html" class="ujian">📝 Uji Formatif Bab 2</a>
+            <a href="3.html">Bab Selanjutnya →</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>📖 Bahasa Indonesia Kelas IX</h4>
+                <p>Buku teks pelajaran untuk siswa MTs. Teori, contoh, dan aplikasi teks dalam kehidupan sehari-hari.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-section">
+                <h4>Buku</h4>
+                <a href="1.html">Bab 1 - Teks Deskripsi</a>
+                <a href="2.html">Bab 2 - Teks Prosedur</a>
+                <a href="3.html">UTS</a>
+                <a href="4.html">Bab 4 - Teks Eksposisi</a>
+                <a href="5.html">UAS</a>
+            </div>
+            <div class="footer-section">
+                <h4>Kontak</h4>
+                <a href="mailto:merisaeka@gmail.com">merisaeka@gmail.com</a>
+                <p>MTsN 6 Agam</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Merisa Eka Devianti, S.Ag. Hak cipta dilindungi.</p>
+            <p>Bahasa Indonesia Kelas IX — MTsN 6 Agam</p>
+        </div>
+    </footer>
+
+</body>
+</html>

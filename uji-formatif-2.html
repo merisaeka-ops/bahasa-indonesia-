@@ -1,0 +1,911 @@
+<!-- File: uji-formatif-2.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 2 - Teks Prosedur | Bahasa Indonesia Kelas IX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: #e8eef7;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #d0d9e8;
+        }
+
+        .breadcrumb a {
+            color: #1e3c72;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 0.5rem;
+        }
+
+        /* Hero Uji Formatif */
+        .ujian-hero {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .ujian-hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .ujian-hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+        }
+
+        .ujian-hero .info-box {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Main */
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .content-block {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .content-block h2 {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #11998e;
+        }
+
+        .content-block h3 {
+            color: #2a5298;
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .content-block p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 2px solid #d0d9e8;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #11998e;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Soal */
+        .soal-block {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #11998e;
+        }
+
+        .soal-block .soal-header {
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .soal-block .soal-text {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .soal-block .pilihan {
+            display: block;
+            padding: 0.6rem 1rem;
+            margin: 0.4rem 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .soal-block .pilihan:hover {
+            background: #e8f4fd;
+            border-color: #11998e;
+        }
+
+        .soal-block .pilihan input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+        .soal-block textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 0.8rem;
+            border: 2px solid #d0d9e8;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+        }
+
+        .soal-block textarea:focus {
+            outline: none;
+            border-color: #11998e;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 5px solid #f39c12;
+            color: #856404;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            color: #0c5460;
+        }
+
+        /* Hasil */
+        .hasil-section {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            display: none;
+        }
+
+        .hasil-section h2 {
+            color: white;
+            border-bottom: 3px solid #f39c12;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .score-card {
+            background: rgba(255,255,255,0.15);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .score-card .label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+
+        .score-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-info {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #e67e22;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1e3c72;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .bottom-nav a {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem 1.5rem;
+            background: white;
+            color: #1e3c72;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, background 0.3s;
+            font-weight: bold;
+        }
+
+        .bottom-nav a:hover {
+            transform: translateY(-3px);
+            background: #1e3c72;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .ujian-hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .content-block {
+                padding: 1.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">📖 Bahasa Indonesia Kelas IX</div>
+            <ul>
+                <li><a href="index.html#beranda">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang Buku</a></li>
+                <li><a href="index.html#bab">Daftar Bab</a></li>
+                <li><a href="index.html#penulis">Penulis</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">🏠 Beranda</a>
+        <span>|</span>
+        <a href="index.html#bab">Daftar Bab</a>
+        <span>|</span>
+        <a href="2.html">Materi Bab 2</a>
+        <span>|</span>
+        <strong>Uji Formatif Bab 2</strong>
+    </div>
+
+    <!-- Hero Uji Formatif -->
+    <section class="ujian-hero">
+        <h1>📋 Uji Formatif Bab 2</h1>
+        <p class="subtitle">Teks Prosedur — Tema: Buku-Buku Berbicara</p>
+        <div class="info-box">📋 Bagian A: Pilihan Ganda (10 soal, skor 10/soal)</div>
+        <div class="info-box">✍️ Bagian B: Essay (5 soal, skor 20/soal)</div>
+        <p style="margin-top: 1.5rem; opacity: 0.9;">
+            Materi: Pengertian teks prosedur, struktur (tujuan, material, langkah-langkah), 
+            kaidah kebahasaan, jenis-jenis teks prosedur, dan langkah-langkah menulis teks prosedur.
+        </p>
+        <p style="margin-top: 0.5rem; opacity: 0.9;">Waktu: Tidak terbatas | Total Skor: 200 poin</p>
+    </section>
+
+    <!-- Main -->
+    <main>
+
+        <!-- Data Siswa -->
+        <div class="content-block">
+            <h2>📋 Data Siswa</h2>
+            <div class="alert alert-info">
+                ℹ️ Lengkapi data diri sebelum mengerjakan soal. Data ini akan digunakan untuk mencetak hasil ujian.
+            </div>
+            <form id="formSiswa">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Lengkap <span style="color:red;">*</span></label>
+                        <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label>NIS <span style="color:red;">*</span></label>
+                        <input type="text" id="nis" required placeholder="Nomor Induk Siswa">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📅 Tanggal Ujian</label>
+                        <input type="date" id="tanggal">
+                    </div>
+                    <div class="form-group">
+                        <label>Sekolah</label>
+                        <input type="text" id="sekolah" value="MTsN 6 Agam" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kelas</label>
+                        <select id="kelas">
+                            <option>Pilih Kelas</option>
+                            <option>IX-A</option>
+                            <option>IX-B</option>
+                            <option>IX-C</option>
+                            <option>IX-D</option>
+                            <option>IX-E</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mata Pelajaran</label>
+                        <input type="text" value="Bahasa Indonesia" readonly>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Bagian A: Pilihan Ganda -->
+        <div class="content-block">
+            <h2>📋 Bagian A – Pilihan Ganda</h2>
+            <div class="alert alert-warning">
+                ⚠️ Lengkapi semua 10 soal pilihan ganda! Setiap soal bernilai <strong>10 poin</strong>.
+            </div>
+
+            <!-- Soal 1 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 1</div>
+                <div class="soal-text">
+                    Teks yang berisi langkah-langkah atau tahapan yang harus dilakukan untuk mencapai 
+                    suatu tujuan secara sistematis dan berurutan disebut teks...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal1" value="a"> a) Narasi</label>
+                <label class="pilihan"><input type="radio" name="soal1" value="b"> b) Deskripsi</label>
+                <label class="pilihan"><input type="radio" name="soal1" value="c"> c) Prosedur</label>
+                <label class="pilihan"><input type="radio" name="soal1" value="d"> d) Eksposisi</label>
+            </div>
+
+            <!-- Soal 2 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 2</div>
+                <div class="soal-text">
+                    Tujuan utama dari teks prosedur adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal2" value="a"> a) Menceritakan suatu peristiwa secara kronologis</label>
+                <label class="pilihan"><input type="radio" name="soal2" value="b"> b) Menggambarkan objek secara rinci</label>
+                <label class="pilihan"><input type="radio" name="soal2" value="c"> c) Menjelaskan langkah-langkah melakukan sesuatu secara berurutan</label>
+                <label class="pilihan"><input type="radio" name="soal2" value="d"> d) Meyakinkan pembaca terhadap suatu pendapat</label>
+            </div>
+
+            <!-- Soal 3 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 3</div>
+                <div class="soal-text">
+                    Bagian pembuka dalam struktur teks prosedur yang berisi pengantar atau latar 
+                    belakang disebut...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal3" value="a"> a) Langkah-langkah</label>
+                <label class="pilihan"><input type="radio" name="soal3" value="b"> b) Material</label>
+                <label class="pilihan"><input type="radio" name="soal3" value="c"> c) Tujuan</label>
+                <label class="pilihan"><input type="radio" name="soal3" value="d"> d) Penutup</label>
+            </div>
+
+            <!-- Soal 4 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 4</div>
+                <div class="soal-text">
+                    Perhatikan kutipan berikut!<br>
+                    <em>"Alat dan bahan yang dibutuhkan: kain lap bersih, cover plastik, lem kertas, 
+                    rak buku, dan kapur barus."</em><br>
+                    Kutipan di atas termasuk bagian struktur teks prosedur, yaitu...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal4" value="a"> a) Tujuan</label>
+                <label class="pilihan"><input type="radio" name="soal4" value="b"> b) Material</label>
+                <label class="pilihan"><input type="radio" name="soal4" value="c"> c) Langkah-langkah</label>
+                <label class="pilihan"><input type="radio" name="soal4" value="d"> d) Penutup</label>
+            </div>
+
+            <!-- Soal 5 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 5</div>
+                <div class="soal-text">
+                    Kalimat yang berisi perintah, larangan, atau ajakan dalam teks prosedur 
+                    disebut kalimat...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal5" value="a"> a) Deklaratif</label>
+                <label class="pilihan"><input type="radio" name="soal5" value="b"> b) Interogatif</label>
+                <label class="pilihan"><input type="radio" name="soal5" value="c"> c) Imperatif</label>
+                <label class="pilihan"><input type="radio" name="soal5" value="d"> d) Ekslamatif</label>
+            </div>
+
+            <!-- Soal 6 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 6</div>
+                <div class="soal-text">
+                    Kata hubung yang menunjukkan urutan waktu seperti <em>kemudian, lalu, selanjutnya, 
+                    setelah itu</em> dalam teks prosedur disebut konjungsi...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal6" value="a"> a) Kausalitas</label>
+                <label class="pilihan"><input type="radio" name="soal6" value="b"> b) Temporal</label>
+                <label class="pilihan"><input type="radio" name="soal6" value="c"> c) Adversatif</label>
+                <label class="pilihan"><input type="radio" name="soal6" value="d"> d) Kondisional</label>
+            </div>
+
+            <!-- Soal 7 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 7</div>
+                <div class="soal-text">
+                    Kata kerja yang menunjukkan tindakan fisik seperti <em>potong, lipat, ambil, 
+                    masukkan, pasang</em> dalam teks prosedur disebut verba...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal7" value="a"> a) Tingkah laku</label>
+                <label class="pilihan"><input type="radio" name="soal7" value="b"> b) Mental</label>
+                <label class="pilihan"><input type="radio" name="soal7" value="c"> c) Material</label>
+                <label class="pilihan"><input type="radio" name="soal7" value="d"> d) Relasional</label>
+            </div>
+
+            <!-- Soal 8 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 8</div>
+                <div class="soal-text">
+                    Teks prosedur yang hanya memiliki dua atau tiga langkah saja disebut teks 
+                    prosedur...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal8" value="a"> a) Kompleks</label>
+                <label class="pilihan"><input type="radio" name="soal8" value="b"> b) Protokol</label>
+                <label class="pilihan"><input type="radio" name="soal8" value="c"> c) Sederhana</label>
+                <label class="pilihan"><input type="radio" name="soal8" value="d"> d) Ekspositoris</label>
+            </div>
+
+            <!-- Soal 9 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 9</div>
+                <div class="soal-text">
+                    Perhatikan kalimat berikut!<br>
+                    <em>"Bacalah buku dengan posisi duduk yang tegak!"</em><br>
+                    Kalimat tersebut termasuk jenis kalimat...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal9" value="a"> a) Deklaratif</label>
+                <label class="pilihan"><input type="radio" name="soal9" value="b"> b) Interogatif</label>
+                <label class="pilihan"><input type="radio" name="soal9" value="c"> c) Imperatif</label>
+                <label class="pilihan"><input type="radio" name="soal9" value="d"> d) Tanya</label>
+            </div>
+
+            <!-- Soal 10 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal 10</div>
+                <div class="soal-text">
+                    Langkah pertama yang harus dilakukan sebelum menulis teks prosedur adalah...
+                </div>
+                <label class="pilihan"><input type="radio" name="soal10" value="a"> a) Menyunting teks</label>
+                <label class="pilihan"><input type="radio" name="soal10" value="b"> b) Menentukan tujuan dan judul teks</label>
+                <label class="pilihan"><input type="radio" name="soal10" value="c"> c) Mengembangkan kerangka menjadi teks utuh</label>
+                <label class="pilihan"><input type="radio" name="soal10" value="d"> d) Mengumpulkan alat dan bahan</label>
+            </div>
+        </div>
+
+        <!-- Bagian B: Essay -->
+        <div class="content-block">
+            <h2>✍️ Bagian B – Essay</h2>
+            <div class="alert alert-warning">
+                ⚠️ Isi <strong>Nama Lengkap</strong> dan <strong>NIS</strong> terlebih dahulu! 
+                Setiap soal essay bernilai <strong>20 poin</strong>.
+            </div>
+
+            <!-- Essay 1 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal Essay 1</div>
+                <div class="soal-text">
+                    Jelaskan pengertian teks prosedur menurut pendapatmu sendiri, lalu sebutkan 
+                    <strong>tiga tujuan</strong> utama dari teks prosedur!
+                </div>
+                <textarea name="essay1" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <!-- Essay 2 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal Essay 2</div>
+                <div class="soal-text">
+                    Uraikan <strong>tiga struktur teks prosedur</strong> (tujuan, material, langkah-langkah) 
+                    beserta penjelasan masing-masing. Berikan contoh singkat untuk setiap struktur!
+                </div>
+                <textarea name="essay2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <!-- Essay 3 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal Essay 3</div>
+                <div class="soal-text">
+                    Sebutkan dan jelaskan <strong>lima kaidah kebahasaan</strong> yang menjadi ciri khas 
+                    teks prosedur! Berikan masing-masing satu contoh kata atau kalimat.
+                </div>
+                <textarea name="essay3" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <!-- Essay 4 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal Essay 4</div>
+                <div class="soal-text">
+                    Jelaskan <strong>perbedaan</strong> antara <em>teks prosedur sederhana</em>, 
+                    <em>teks prosedur kompleks</em>, dan <em>teks prosedur protokol</em>! Berikan 
+                    masing-masing satu contoh singkat.
+                </div>
+                <textarea name="essay4" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+
+            <!-- Essay 5 -->
+            <div class="soal-block">
+                <div class="soal-header">Soal Essay 5</div>
+                <div class="soal-text">
+                    Buatlah sebuah <strong>teks prosedur singkat</strong> (minimal 5 langkah) bertema 
+                    <strong>"Buku-Buku Berbicara"</strong> yang menjelaskan cara melakukan sesuatu 
+                    yang berkaitan dengan buku (misalnya: cara merawat buku, cara membuat bookmark, 
+                    cara meminjam buku di perpustakaan, atau cara membuat resensi buku). Pastikan 
+                    teks tersebut memuat struktur lengkap (tujuan, material, langkah-langkah) dan 
+                    menggunakan minimal dua kalimat imperatif!
+                </div>
+                <textarea name="essay5" placeholder="Tulis teks prosedur Anda di sini..." style="min-height: 250px;"></textarea>
+            </div>
+        </div>
+
+        <!-- Hasil -->
+        <div class="hasil-section" id="hasilSection">
+            <h2>📊 Hasil Uji Formatif</h2>
+            <p>Terima kasih telah menyelesaikan uji formatif ini!</p>
+            <div class="score-grid">
+                <div class="score-card">
+                    <div class="label">Skor Pilihan Ganda</div>
+                    <div class="value" id="scorePG">0/100</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">Skor Essay</div>
+                    <div class="value" id="scoreEssay">0/100</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">Skor Total</div>
+                    <div class="value" id="scoreTotal">0/200</div>
+                </div>
+                <div class="score-card">
+                    <div class="label">Nilai Akhir</div>
+                    <div class="value" id="nilaiAkhir">0</div>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="kirimJawaban()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+                <button class="btn btn-success" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+                <button class="btn btn-info" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+                <button class="btn btn-warning" onclick="kirimEmail()">✉️ Kirim Email Guru</button>
+                <button class="btn btn-secondary" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+            </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+            <a href="index.html">🏠 Kembali ke Beranda</a>
+            <a href="2.html">📖 Kembali ke Materi Bab 2</a>
+            <a href="3.html">Lanjut ke UTS →</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>📖 Bahasa Indonesia Kelas IX</h4>
+                <p>Buku daras untuk siswa MTs. Teori, contoh, dan aplikasi teks dalam kehidupan sehari-hari.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-section">
+                <h4>Buku</h4>
+                <a href="1.html">Bab 1 - Teks Deskripsi</a>
+                <a href="2.html">Bab 2 - Teks Prosedur</a>
+                <a href="3.html">UTS</a>
+                <a href="4.html">Bab 4 - Teks Eksposisi</a>
+                <a href="5.html">UAS</a>
+            </div>
+            <div class="footer-section">
+                <h4>Kontak</h4>
+                <a href="mailto:merisaeka@gmail.com">merisaeka@gmail.com</a>
+                <p>MTsN 6 Agam</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Merisa Eka Devianti, S.Ag. Hak cipta dilindungi.</p>
+            <p>Bahasa Indonesia Kelas IX — MTsN 6 Agam</p>
+        </div>
+    </footer>
+
+    <script>
+        // Kunci Jawaban Pilihan Ganda
+        const kunciJawaban = {
+            soal1: 'c',  // Prosedur
+            soal2: 'c',  // Menjelaskan langkah-langkah
+            soal3: 'c',  // Tujuan
+            soal4: 'b',  // Material
+            soal5: 'c',  // Imperatif
+            soal6: 'b',  // Temporal
+            soal7: 'c',  // Material
+            soal8: 'c',  // Sederhana
+            soal9: 'c',  // Imperatif
+            soal10: 'b'  // Menentukan tujuan dan judul
+        };
+
+        // Hitung skor PG
+        function hitungSkorPG() {
+            let benar = 0;
+            for (let i = 1; i <= 10; i++) {
+                const jawaban = document.querySelector(`input[name="soal${i}"]:checked`);
+                if (jawaban && jawaban.value === kunciJawaban[`soal${i}`]) {
+                    benar++;
+                }
+            }
+            return benar * 10;
+        }
+
+        // Tampilkan hasil
+        function kirimJawaban() {
+            const nama = document.getElementById('nama').value;
+            const nis = document.getElementById('nis').value;
+
+            if (!nama || !nis) {
+                alert('⚠️ Mohon lengkapi Nama Lengkap dan NIS terlebih dahulu!');
+                return;
+            }
+
+            // Cek semua soal PG sudah dijawab
+            let belumDijawab = [];
+            for (let i = 1; i <= 10; i++) {
+                const jawaban = document.querySelector(`input[name="soal${i}"]:checked`);
+                if (!jawaban) belumDijawab.push(i);
+            }
+
+            if (belumDijawab.length > 0) {
+                alert(`⚠️ Soal pilihan ganda nomor ${belumDijawab.join(', ')} belum dijawab!`);
+                return;
+            }
+
+            // Cek essay
+            for (let i = 1; i <= 5; i++) {
+                const essay = document.querySelector(`textarea[name="essay${i}"]`);
+                if (!essay.value.trim()) {
+                    alert(`⚠️ Essay nomor ${i} belum diisi!`);
+                    return;
+                }
+            }
+
+            // Hitung skor
+            const skorPG = hitungSkorPG();
+            const skorEssay = 75; // Default nilai essay (penilaian guru)
+            const skorTotal = skorPG + skorEssay;
+            const nilaiAkhir = Math.round((skorTotal / 200) * 100);
+
+            document.getElementById('scorePG').textContent = `${skorPG}/100`;
+            document.getElementById('scoreEssay').textContent = `${skorEssay}/100`;
+            document.getElementById('scoreTotal').textContent = `${skorTotal}/200`;
+            document.getElementById('nilaiAkhir').textContent = nilaiAkhir;
+
+            const hasilSection = document.getElementById('hasilSection');
+            hasilSection.style.display = 'block';
+            hasilSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function unduhPDF() {
+            alert('📥 Fitur unduh PDF akan segera aktif. Silakan gunakan Ctrl+P untuk mencetak halaman ini sebagai PDF.');
+        }
+
+        function unduhSkor() {
+            alert('📊 Fitur unduh skor akan segera aktif.');
+        }
+
+        function kirimEmail() {
+            const nama = document.getElementById('nama').value || 'Siswa';
+            const subject = encodeURIComponent(`Hasil Uji Formatif Bab 2 - ${nama}`);
+            const body = encodeURIComponent(`Yth. Ibu Merisa Eka Devianti, S.Ag,\n\nBerikut hasil Uji Formatif Bab 2 (Teks Prosedur) atas nama: ${nama}.\n\nSilakan lihat lampiran untuk jawaban lengkap.\n\nTerima kasih.`);
+            window.open(`mailto:merisaeka@gmail.com?subject=${subject}&body=${body}`);
+        }
+
+        function mulaiUlang() {
+            if (confirm('🔄 Yakin ingin mengulang ujian? Semua jawaban akan dihapus.')) {
+                location.reload();
+            }
+        }
+
+        // Set tanggal hari ini
+        document.getElementById('tanggal').valueAsDate = new Date();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1 - Teks Deskripsi (Demi Keluarga) | Bahasa Indonesia Kelas IX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: #e8eef7;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #d0d9e8;
+        }
+
+        .breadcrumb a {
+            color: #1e3c72;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 0.5rem;
+        }
+
+        /* Hero Bab */
+        .bab-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .bab-hero .bab-label {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .bab-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bab-hero .tema {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        .bab-hero .deskripsi {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .bab-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .bab-nav a {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background: white;
+            color: #764ba2;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .bab-nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .bab-nav a.primary {
+            background: #f39c12;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .content-block {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .content-block h2 {
+            color: #1e3c72;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #764ba2;
+        }
+
+        .content-block h3 {
+            color: #2a5298;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .content-block p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .content-block ul, .content-block ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        .content-block li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff5e6, #ffe8cc);
+            border-left: 5px solid #f39c12;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box h4 {
+            color: #e67e22;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #e8f4fd;
+            border-left: 5px solid #3498db;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .info-box h4 {
+            color: #2980b9;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: #f8f4ff;
+            border-left: 5px solid #764ba2;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            border-radius: 5px;
+        }
+
+        /* Table */
+        .content-block table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .content-block th {
+            background: #1e3c72;
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        .content-block td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .content-block tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* Contoh Teks */
+        .contoh-teks {
+            background: #f8f9fa;
+            border: 2px dashed #764ba2;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            font-style: italic;
+            line-height: 2;
+        }
+
+        .contoh-teks .judul-contoh {
+            text-align: center;
+            font-weight: bold;
+            font-style: normal;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Poin Penting */
+        .poin-penting {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .poin-penting h2 {
+            color: white;
+            border-bottom: 3px solid #f39c12;
+        }
+
+        .poin-penting ul {
+            margin-left: 1.5rem;
+        }
+
+        .poin-penting li {
+            margin-bottom: 0.7rem;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .bottom-nav a {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem 1.5rem;
+            background: white;
+            color: #1e3c72;
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, background 0.3s;
+            font-weight: bold;
+        }
+
+        .bottom-nav a:hover {
+            transform: translateY(-3px);
+            background: #1e3c72;
+            color: white;
+        }
+
+        .bottom-nav a.ujian {
+            background: #f39c12;
+            color: white;
+        }
+
+        .bottom-nav a.ujian:hover {
+            background: #e67e22;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bab-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .bab-hero .tema {
+                font-size: 1.1rem;
+            }
+
+            .content-block {
+                padding: 1.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">📖 Bahasa Indonesia Kelas IX</div>
+            <ul>
+                <li><a href="index.html#beranda">Beranda</a></li>
+                <li><a href="index.html#tentang">Tentang Buku</a></li>
+                <li><a href="index.html#bab">Daftar Bab</a></li>
+                <li><a href="index.html#penulis">Penulis</a></li>
+                <li><a href="index.html#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">🏠 Beranda</a>
+        <span>|</span>
+        <a href="index.html#bab">Daftar Bab</a>
+        <span>|</span>
+        <strong>Bab 1 - Teks Deskripsi</strong>
+    </div>
+
+    <!-- Hero Bab -->
+    <section class="bab-hero">
+        <div class="bab-label">BAB 1</div>
+        <h1>Teks Deskripsi</h1>
+        <p class="tema">✨ Tema: Demi Keluarga ✨</p>
+        <p class="deskripsi">
+            Memahami konsep, struktur, kaidah kebahasaan, dan langkah-langkah menyusun teks deskripsi 
+            yang mampu menggambarkan objek, tempat, atau suasana secara hidup dan terperinci, 
+            dengan tema yang dekat dengan kehidupan: keluarga.
+        </p>
+        <div class="bab-nav">
+            <a href="index.html">🏠 Beranda</a>
+            <a href="uji-formatif-1.html" class="primary">📝 Uji Formatif Bab 1</a>
+            <a href="2.html">Bab Selanjutnya →</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- A. Pengertian Teks Deskripsi -->
+        <div class="content-block">
+            <h2>A. Pengertian Teks Deskripsi</h2>
+            <p>
+                <strong>Teks deskripsi</strong> adalah teks yang berisi penggambaran suatu objek, tempat, 
+                atau peristiwa secara jelas dan terperinci sehingga pembaca seolah-olah dapat melihat, 
+                mendengar, mencium, atau merasakan apa yang digambarkan oleh penulis.
+            </p>
+            <p>
+                Kata <em>"deskripsi"</em> berasal dari bahasa Latin <em>descriptio</em>, yang berarti 
+                penggambaran atau penjabaran. Tujuan utama teks ini adalah menciptakan pengalaman indrawi 
+                bagi pembaca agar mereka dapat membayangkan objek yang dideskripsikan dengan nyata.
+            </p>
+
+            <div class="highlight-box">
+                <h4>💡 Tujuan Teks Deskripsi</h4>
+                <p>
+                    Menggambarkan objek yang dideskripsikan secara rinci sehingga pembaca seolah-olah 
+                    dapat melihat, mendengar, merasakan, atau mengalami sendiri apa yang dideskripsikan 
+                    oleh penulis.
+                </p>
+            </div>
+
+            <h3>Menurut Para Ahli</h3>
+            <ul>
+                <li><strong>Keraf (2004):</strong> Deskripsi adalah suatu cara memaparkan suatu objek atau peristiwa sehingga seolah-olah pembaca dapat melihat atau merasakan sendiri apa yang dipaparkan.</li>
+                <li><strong>Tarigan (2008):</strong> Deskripsi adalah bentuk wacana yang berusaha memberikan rincian yang sejelas-jelasnya tentang suatu objek atau peristiwa.</li>
+                <li><strong>Kemendikbud:</strong> Teks deskripsi adalah teks yang bertujuan menggambarkan objek tertentu secara rinci dan subjektif (sudut pandang penulis).</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>📌 Ciri Umum Teks Deskripsi</h4>
+                <ul>
+                    <li>Bersifat <strong>objektif</strong> atau <strong>subjektif</strong> sesuai sudut pandang penulis</li>
+                    <li>Menggunakan <strong>citra indrawi</strong> (penglihatan, pendengaran, penciuman, perabaan)</li>
+                    <li>Menjelaskan <strong>ciri fisik</strong> dan <strong>nonfisik</strong> suatu objek</li>
+                    <li>Menyampaikan <strong>rincian detail</strong> suatu objek</li>
+                    <li>Menggambarkan <strong>suasana, warna, ukuran, bentuk</strong> secara spesifik</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- B. Struktur Teks Deskripsi -->
+        <div class="content-block">
+            <h2>B. Struktur Teks Deskripsi</h2>
+            <p>
+                Teks deskripsi yang baik disusun dengan struktur yang sistematis. Menurut Kurikulum 2013, 
+                teks deskripsi memiliki tiga bagian utama, yaitu:
+            </p>
+
+            <h3>1. Identifikasi</h3>
+            <p>
+                Bagian pembuka yang berisi <strong>pengenalan objek</strong> yang akan dideskripsikan. 
+                Pada bagian ini, penulis memperkenalkan nama objek, lokasi, latar belakang, atau hal-hal 
+                umum yang menjadi identitas objek.
+            </p>
+            <p><strong>Contoh:</strong></p>
+            <div class="quote-box">
+                "Keluargaku adalah keluarga sederhana yang terdiri dari empat orang: Ayah, Ibu, 
+                Kakak, dan aku. Kami tinggal di sebuah rumah mungil di pinggiran kota Bukittinggi..."
+            </div>
+
+            <h3>2. Deskripsi Bagian</h3>
+            <p>
+                Bagian inti yang berisi <strong>perincian objek</strong> secara lebih detail. Penulis 
+                menggambarkan ciri-ciri fisik, sifat, kebiasaan, atau karakteristik khusus dari objek 
+                yang dideskripsikan. Bagian ini merupakan bagian terpanjang dalam teks deskripsi.
+            </p>
+            <p><strong>Contoh:</strong></p>
+            <div class="quote-box">
+                "Ayahku bernama Hasan, usianya kini 48 tahun. Rambutnya mulai beruban, namun tatapan 
+                matanya masih tajam dan penuh kasih. Setiap pagi, ia berangkat bekerja sebagai buruh 
+                bangunan dengan sepeda tua yang telah menemaninya selama puluhan tahun..."
+            </div>
+
+            <h3>3. Penutup (Kesan Umum)</h3>
+            <p>
+                Bagian akhir yang berisi <strong>kesan, perasaan, atau simpulan</strong> penulis 
+                terhadap objek yang dideskripsikan. Bagian ini biasanya mengandung ungkapan emosional 
+                atau refleksi pribadi.
+            </p>
+            <p><strong>Contoh:</strong></p>
+            <div class="quote-box">
+                "Meskipun hidup kami sederhana, aku merasa sangat beruntung memiliki keluarga seperti ini. 
+                Kehangatan cinta mereka adalah kekayaan yang tak ternilai harganya..."
+            </div>
+
+            <table>
+                <tr>
+                    <th>Struktur</th>
+                    <th>Isi</th>
+                    <th>Fungsi</th>
+                </tr>
+                <tr>
+                    <td><strong>Identifikasi</strong></td>
+                    <td>Pengenalan objek (nama, lokasi, latar belakang)</td>
+                    <td>Mengantar pembaca pada objek</td>
+                </tr>
+                <tr>
+                    <td><strong>Deskripsi Bagian</strong></td>
+                    <td>Perincian ciri fisik, sifat, kebiasaan</td>
+                    <td>Memberikan gambaran detail</td>
+                </tr>
+                <tr>
+                    <td><strong>Penutup</strong></td>
+                    <td>Kesan, perasaan, atau refleksi penulis</td>
+                    <td>Memberikan penekanan emosional</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- C. Kaidah Kebahasaan -->
+        <div class="content-block">
+            <h2>C. Kaidah Kebahasaan Teks Deskripsi</h2>
+            <p>
+                Teks deskripsi memiliki ciri kebahasaan khas yang membedakannya dengan jenis teks lainnya. 
+                Berikut adalah kaidah kebahasaan yang sering muncul dalam teks deskripsi:
+            </p>
+
+            <h3>1. Kata Benda (Nomina)</h3>
+            <p>
+                Teks deskripsi banyak menggunakan kata benda yang merujuk pada objek yang dideskripsikan.
+            </p>
+            <p><strong>Contoh:</strong> <em>rumah, keluarga, ayah, ibu, meja, taman, laut, gunung</em></p>
+
+            <h3>2. Kata Sifat (Adjektiva)</h3>
+            <p>
+                Digunakan untuk menggambarkan ciri atau keadaan objek secara rinci.
+            </p>
+            <p><strong>Contoh:</strong> <em>bersih, ramah, besar, hijau, harum, sejuk, hangat, sederhana</em></p>
+
+            <h3>3. Kata Kerja Transitif</h3>
+            <p>
+                Kata kerja yang memerlukan objek untuk melengkapi maknanya.
+            </p>
+            <p><strong>Contoh:</strong> <em>memiliki, mengenakan, menyukai, menggemari</em></p>
+            <div class="quote-box">
+                "Ibu <strong>memiliki</strong> senyum yang teduh. Ia <strong>mengenakan</strong> 
+                kebaya sederhana setiap hari."
+            </div>
+
+            <h3>4. Kata Keterangan</h3>
+            <p>
+                Memberikan informasi tambahan mengenai waktu, tempat, atau cara.
+            </p>
+            <p><strong>Contoh:</strong> <em>di dapur, pada pagi hari, dengan penuh kasih, di beranda rumah</em></p>
+
+            <h3>5. Majas (Gaya Bahasa)</h3>
+            <p>
+                Teks deskripsi sering menggunakan majas untuk membuat gambaran lebih hidup, terutama:
+            </p>
+            <ul>
+                <li><strong>Majas Personifikasi:</strong> Mengumpamakan benda mati seolah hidup.
+                    <br><em>"Angin pagi membelai rambutku dengan lembut."</em></li>
+                <li><strong>Majas Simile:</strong> Perbandingan menggunakan kata "seperti" atau "laksana".
+                    <br><em>"Senyum Ibu hangat seperti mentari pagi."</em></li>
+                <li><strong>Majas Hiperbola:</strong> Melebih-lebihkan sesuatu untuk penekanan.
+                    <br><em>"Keringatnya bercucuran bagai air bah."</em></li>
+            </ul>
+
+            <h3>6. Panca Indra (Citra Indrawi)</h3>
+            <p>
+                Menggunakan kata-kata yang melibatkan panca indra untuk membuat pembaca seolah-olah 
+                merasakan langsung:
+            </p>
+            <ul>
+                <li><strong>Penglihatan:</strong> <em>merah menyala, hijau segar, berkilauan</em></li>
+                <li><strong>Pendengaran:</strong> <em>berbisik, gemericik, riuh rendah</em></li>
+                <li><strong>Penciuman:</strong> <em>harum melati, amis amis, wangi kopi</em></li>
+                <li><strong>Perabaan:</strong> <em>halus, kasar, dingin, hangat</em></li>
+                <li><strong>Pengecapan:</strong> <em>manis, pahit, asam, gurih</em></li>
+            </ul>
+        </div>
+
+        <!-- D. Jenis-Jenis Teks Deskripsi -->
+        <div class="content-block">
+            <h2>D. Jenis-Jenis Teks Deskripsi</h2>
+            <p>Teks deskripsi dapat dibedakan menjadi beberapa jenis berdasarkan sifat dan objeknya:</p>
+
+            <h3>1. Berdasarkan Sifat Objek</h3>
+            <ul>
+                <li><strong>Deskripsi Imajinatif:</strong> Deskripsi yang dihasilkan dari imajinasi penulis.
+                    <br><em>Contoh: Menggambarkan negeri dongeng, planet asing.</em></li>
+                <li><strong>Deskripsi Faktual:</strong> Deskripsi berdasarkan fakta yang sebenarnya.
+                    <br><em>Contoh: Menggambarkan rumah, anggota keluarga, tempat wisata.</em></li>
+                <li><strong>Deskripsi Subjektif:</strong> Deskripsi yang mengungkapkan kesan pribadi penulis.
+                    <br><em>Contoh: "Keluargaku adalah surga kecil bagiku."</em></li>
+            </ul>
+
+            <h3>2. Berdasarkan Objek yang Dideskripsikan</h3>
+            <ul>
+                <li><strong>Deskripsi Orang:</strong> Menggambarkan ciri fisik, sifat, atau kebiasaan seseorang.
+                    <br><em>Contoh: "Sosok Ayah yang Pekerja Keras"</em></li>
+                <li><strong>Deskripsi Tempat:</strong> Menggambarkan suatu tempat atau lokasi.
+                    <br><em>Contoh: "Keindahan Jam Gadang di Malam Hari"</em></li>
+                <li><strong>Deskripsi Benda:</strong> Menggambarkan suatu benda.
+                    <br><em>Contoh: "Sepeda Tua Kesayangan Ayah"</em></li>
+                <li><strong>Deskripsi Suasana:</strong> Menggambarkan suasana atau keadaan tertentu.
+                    <br><em>Contoh: "Suasana Sahur di Bulan Ramadan"</em></li>
+            </ul>
+
+            <div class="info-box">
+                <h4>🎯 Tema "Demi Keluarga"</h4>
+                <p>
+                    Pada Bab 1 ini, kita akan fokus pada teks deskripsi bertema <strong>"Demi Keluarga"</strong> — 
+                    sebuah tema yang mengangkat pengorbanan, kasih sayang, dan kehangatan dalam keluarga. 
+                    Tema ini mengajak kita untuk lebih menghargai peran setiap anggota keluarga dalam kehidupan.
+                </p>
+            </div>
+        </div>
+
+        <!-- E. Langkah-Langkah Menulis -->
+        <div class="content-block">
+            <h2>E. Langkah-Langkah Menulis Teks Deskripsi</h2>
+            <p>
+                Untuk menghasilkan teks deskripsi yang baik, ikuti langkah-langkah berikut:
+            </p>
+
+            <ol>
+                <li>
+                    <strong>Tentukan Objek yang Akan Dideskripsikan</strong>
+                    <br>Pilih objek yang dikenal dengan baik agar dapat menggambarkannya secara detail. 
+                    Contoh: anggota keluarga, rumah, atau tempat favorit.
+                </li>
+                <li>
+                    <strong>Tentukan Tujuan Deskripsi</strong>
+                    <br>Tetapkan kesan apa yang ingin disampaikan kepada pembaca. Apakah kekaguman, 
+                    kasih sayang, atau kerinduan?
+                </li>
+                <li>
+                    <strong>Kumpulkan Data dan Observasi</strong>
+                    <br>Lakukan pengamatan langsung menggunakan panca indra. Catat ciri-ciri fisik, 
+                    sifat, suasana, atau detail penting lainnya.
+                </li>
+                <li>
+                    <strong>Susun Kerangka Teks</strong>
+                    <br>Buat kerangka berdasarkan struktur: Identifikasi → Deskripsi Bagian → Penutup.
+                </li>
+                <li>
+                    <strong>Kembangkan Kerangka Menjadi Teks Utuh</strong>
+                    <br>Tulis teks dengan menggunakan kata sifat, majas, dan citra indrawi agar 
+                    deskripsi terasa hidup.
+                </li>
+                <li>
+                    <strong>Sunting dan Perbaiki Teks</strong>
+                    <br>Baca kembali teks, perbaiki ejaan, tata bahasa, dan kelengkapan deskripsi.
+                </li>
+            </ol>
+        </div>
+
+        <!-- F. Contoh Teks Deskripsi -->
+        <div class="content-block">
+            <h2>F. Contoh Teks Deskripsi Bertema "Demi Keluarga"</h2>
+            <p>
+                Berikut contoh teks deskripsi yang menggambarkan sosok ayah dengan tema 
+                <strong>"Demi Keluarga"</strong>. Perhatikan struktur dan kaidah kebahasaannya.
+            </p>
+
+            <div class="contoh-teks">
+                <div class="judul-contoh">SEPATU TUA AYAH</div>
+                <p>
+                    <strong>[Identifikasi]</strong> Ayahku bernama Ahmad. Usianya kini telah menginjak 
+                    lima puluh dua tahun. Ia adalah seorang tukang ojek yang telah mengabdikan hidupnya 
+                    demi menghidupi keluarga kecil kami di sebuah desa kecil di pinggiran Bukittinggi.
+                </p>
+                <p>
+                    <strong>[Deskripsi Bagian]</strong> Rambutnya yang dahulu hitam legam, kini telah 
+                    memutih separuh seperti kapas yang terserak. Kerutan di wajahnya menjadi saksi 
+                    bisu dari puluhan tahun perjuangan membesarkan kami. Tangannya yang kasar dan kapalan 
+                    adalah bukti cintanya yang tak pernah terucap. Setiap pagi, dengan seragam lusuhnya 
+                    yang telah pudar warnanya, ia berangkat mengojek membawa harapan agar kami bisa 
+                    terus bersekolah.
+                </p>
+                <p>
+                    Sepatu tua yang ia kenakan telah bertahun-tahun menemani langkahnya. Solnya yang 
+                    sudah tipis nyaris habis tergerus aspal, namun tak pernah sekalipun ia mengeluh. 
+                    "Demi keluarga," begitu selalu ia ucapkan setiap kali kutanya mengapa tak kunjung 
+                    mengganti sepatu barunya.
+                </p>
+                <p>
+                    Aroma keringat yang melekat di tubuhnya bukanlah bau yang tak sedap bagiku. 
+                    Bagi kami, anak-anaknya, aroma itu adalah wangi pengorbanan — wangi cinta seorang 
+                    ayah yang tak pernah meminta imbalan.
+                </p>
+                <p>
+                    <strong>[Penutup]</strong> Kini, setiap kali kulihat sepatu tua itu tergeletak di 
+                    beranda rumah, hatiku bergetar. Aku berjanji dalam hati, akan kubalas setiap 
+                    tetes keringatnya dengan prestasi yang membanggakannya. Ayah, engkaulah pahlawan 
+                    tanpa tanda jasa dalam hidupku. Demi keluarga, kau berikan segalanya.
+                </p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>🔍 Analisis Singkat</h4>
+                <ul>
+                    <li><strong>Identifikasi:</strong> Paragraf 1 — memperkenalkan sosok ayah</li>
+                    <li><strong>Deskripsi Bagian:</strong> Paragraf 2-4 — merinci ciri fisik, kebiasaan, dan sepatu tua</li>
+                    <li><strong>Penutup:</strong> Paragraf 5 — kesan dan perasaan penulis</li>
+                    <li><strong>Majas Personifikasi:</strong> "Kerutan di wajahnya menjadi saksi bisu"</li>
+                    <li><strong>Citra Indra:</strong> penglihatan (rambut memutih), perabaan (tangan kasar), penciuman (aroma keringat)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Poin Penting -->
+        <div class="poin-penting">
+            <h2>📌 Poin Penting untuk Ujian</h2>
+            <ul>
+                <li>Pahami <strong>pengertian teks deskripsi</strong> dan tujuannya.</li>
+                <li>Hafalkan <strong>tiga struktur teks deskripsi</strong>: Identifikasi, Deskripsi Bagian, Penutup.</li>
+                <li>Kuasai <strong>kaidah kebahasaan</strong>: kata benda, kata sifat, kata kerja transitif, majas, dan citra indrawi.</li>
+                <li>Mampu <strong>membedakan jenis-jenis teks deskripsi</strong> (imajinatif, faktual, subjektif).</li>
+                <li>Pahami <strong>langkah-langkah menulis teks deskripsi</strong> secara sistematis.</li>
+                <li>Mampu <strong>menganalisis struktur dan kebahasaan</strong> dari sebuah teks deskripsi.</li>
+                <li>Siapkan <strong>contoh teks deskripsi bertema "Demi Keluarga"</strong> sebagai bahan latihan.</li>
+                <li>Perhatikan penggunaan <strong>majas personifikasi, simile, dan hiperbola</strong> dalam teks.</li>
+            </ul>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="index.html">🏠 Kembali ke Beranda</a>
+            <a href="uji-formatif-1.html" class="ujian">📝 Uji Formatif Bab 1</a>
+            <a href="2.html">Bab Selanjutnya →</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>📖 Bahasa Indonesia Kelas IX</h4>
+                <p>Buku teks pelajaran untuk siswa MTs. Teori, contoh, dan aplikasi teks dalam kehidupan sehari-hari.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigasi</h4>
+                <a href="index.html">Beranda</a>
+                <a href="index.html#tentang">Tentang Buku</a>
+                <a href="index.html#bab">Daftar Bab</a>
+                <a href="index.html#penulis">Penulis</a>
+            </div>
+            <div class="footer-section">
+                <h4>Buku</h4>
+                <a href="#">Bab 1 - Teks Deskripsi</a>
+                <a href="2.html">Bab 2 - Teks Prosedur</a>
+                <a href="3.html">UTS</a>
+                <a href="4.html">Bab 4 - Teks Eksposisi</a>
+                <a href="5.html">UAS</a>
+            </div>
+            <div class="footer-section">
+                <h4>Kontak</h4>
+                <a href="mailto:merisaeka@gmail.com">merisaeka@gmail.com</a>
+                <p>MTsN 6 Agam</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Merisa Eka Devianti, S.Ag. Hak cipta dilindungi.</p>
+            <p>Bahasa Indonesia Kelas IX — MTsN 6 Agam</p>
+        </div>
+    </footer>
+
+</body>
+</html>
